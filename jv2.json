@@ -1,0 +1,27 @@
+{
+  "name": "Assistente do Ricardo",
+  "short_name": "Jarvis",
+  "description": "IA pessoal do Ricardo Junior",
+  "start_url": "./jv2.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070c1c",
+  "theme_color": "#0a84ff",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "jv2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "jv2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./jv2.html"
+}

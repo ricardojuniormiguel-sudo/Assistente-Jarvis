@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a84ff">
+<title>Assistente do Ricardo</title>
+<link rel="manifest" href="jv2.json">
+<link rel="icon" href="jv2-192.png">
+<link rel="apple-touch-icon" href="jv2-192.png">
+<style>
+:root{--bg:#faf9f5;--ink:#1f1e1d;--mute:#6b6a65;--line:#e6e3da;--card:#ffffff;--soft:#f0eee6;--acc:#0a84ff;--accInk:#0062cc;--me:#efece3;--danger:#c4372b}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1f1d;--ink:#ecebe6;--mute:#a19f98;--line:#3a3935;--card:#2a2a27;--soft:#302f2c;--accInk:#5ab4ff;--me:#34332f}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+.pad{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+header{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);background:var(--bg)}
+header h1{font-size:17px;line-height:1.2;margin:0;flex:1;font-weight:650;display:flex;align-items:center;gap:10px}
+header h1::before{content:"";width:28px;height:28px;border-radius:9px;background:var(--acc) url(jv2-192.png) center/cover;flex:none}
+header small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.hb{background:var(--card);border:1px solid var(--line);border-radius:12px;height:40px;min-width:40px;padding:0 10px;font-size:18px}
+.keys{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.keys::-webkit-scrollbar{display:none}
+.key{flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-weight:550;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.key:active{transform:scale(.97)}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrollbar:none}
+.thread{display:flex;flex-direction:column;gap:18px;padding-block:10px 24px;max-width:760px;margin:0 auto}
+.msg{overflow-wrap:anywhere}
+.me{align-self:flex-end;max-width:85%;background:var(--me);border-radius:18px;padding:10px 14px;white-space:pre-wrap}
+.ai{align-self:stretch;padding:2px 2px 0}
+.ai p{margin:0 0 .75em}.ai p:last-of-type{margin-bottom:0}
+.ai ul,.ai ol{margin:.2em 0 .8em;padding-left:1.35em}.ai li{margin:.25em 0}
+.ai a{color:var(--accInk);font-weight:600}
+.ai h3{font-size:17px;margin:.9em 0 .4em;line-height:1.3}
+.ai code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+.ai pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;font-size:14px;white-space:pre}
+.ai .tw{overflow-x:auto;margin:.4em 0 .9em;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ai table{border-collapse:collapse;width:100%;font-size:14px}
+.ai th,.ai td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ai th{background:var(--soft);font-weight:600}
+.ai tr:last-child td{border-bottom:none}
+.src{margin-top:10px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px}
+.src div{width:100%}
+.src a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.tools{display:flex;gap:6px;margin-top:8px}
+.mini{background:none;border:1px solid transparent;color:var(--mute);border-radius:9px;padding:4px 9px;font-size:13px}
+.mini:hover,.mini:active{background:var(--soft);border-color:var(--line)}
+.thinking{color:var(--mute)}
+.thinking::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--acc);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.thumb{max-width:180px;border-radius:12px;display:block;margin-bottom:6px}
+.note{align-self:center;text-align:center;color:var(--mute);font-size:15px;max-width:460px;margin-top:12vh}
+.note b{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
+footer{padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom) + 10px);background:var(--bg)}
+.composer{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 8px 6px 12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.composer:focus-within{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+textarea{width:100%;border:none;background:none;color:var(--ink);font:16px/1.45 inherit;font-family:inherit;resize:none;max-height:150px;min-height:28px;padding:6px 2px;outline:none}
+.bar{display:flex;align-items:center;gap:6px}
+.ic{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:none;color:var(--mute)}
+.tog{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:11px;height:36px;padding:0 9px}
+.tog input{accent-color:var(--acc)}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;height:36px}
+.seg button{background:none;border:none;font-size:13px;padding:0 9px;color:var(--mute)}
+.seg button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.sp{flex:1}
+.send{background:var(--acc);color:#fff;border:none;border-radius:12px;width:38px;height:36px;font-size:18px;font-weight:700;flex:none}
+.chip{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.chip img{width:44px;height:44px;object-fit:cover;border-radius:10px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;justify-content:flex-end;z-index:10}
+.panel{background:var(--bg);width:min(380px,92vw);height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px)}
+.panel h2{font-size:18px;margin:0 0 12px}
+.panel h3{font-size:13px;color:var(--mute);margin:22px 0 8px;font-weight:600}
+.conv{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.conv button.open{flex:1;text-align:left;background:none;border:none;padding:11px 2px}
+.conv button.open small{display:block;color:var(--mute);font-size:12px}
+.conv.cur button.open{color:var(--accInk);font-weight:600}
+.full{width:100%;margin-top:8px;border-radius:12px;padding:11px;border:1px solid var(--line);background:var(--card)}
+.full.pri{background:var(--acc);color:#fff;border:none;font-weight:600}
+.full.dan{color:var(--danger)}
+input[type=text],input[type=password],select{width:100%;font:16px inherit;font-family:inherit;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.setup{max-width:520px;margin:0 auto;padding-block:24px}
+.setup h2{font-size:24px;margin:0 0 8px;line-height:1.15}
+.setup ol{padding-left:1.2em}.setup li{margin-bottom:8px}
+.setup a{color:var(--accInk);font-weight:600}
+.note2{color:var(--mute);font-size:14px;margin:0 0 8px}
+.area{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:15px/1.45 inherit;font-family:inherit;padding:10px;resize:vertical}
+.drow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.drow span{flex:1;font-size:14px}
+.drow small{display:block;color:var(--mute)}
+.warn{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header class="pad">
+  <h1><span>Jarvis<small id="sub">Sua IA pessoal</small></span></h1>
+  <button class="hb" id="newBtn" type="button" aria-label="Nova conversa">＋</button>
+  <button class="hb" id="menuBtn" type="button" aria-label="Menu">☰</button>
+</header>
+
+<div class="pad keys" id="keys"></div>
+
+<main id="scroller" class="pad"><div class="thread" id="thread"></div></main>
+
+<footer class="pad" id="foot">
+  <form class="composer" id="form">
+    <span class="chip" id="chip" hidden><img id="chipImg" alt=""><button class="mini" id="chipX" type="button">Tirar foto</button></span>
+    <textarea id="box" rows="1" placeholder="Pergunte ou toque num comando…" aria-label="Mensagem"></textarea>
+    <div class="bar">
+      <label class="ic" title="Foto">+<input id="file" type="file" accept="image/*" hidden></label>
+      <label class="tog"><input type="checkbox" id="web"> Web</label>
+      <div class="seg"><button type="button" id="mFast">Rápido</button><button type="button" id="mSmart">Inteligente</button></div>
+      <span class="sp"></span>
+      <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
+    </div>
+  </form>
+</footer>
+
+<div class="sheet" id="dsheet" hidden>
+  <div class="panel" id="dpanel">
+    <h2>Disparo assistido</h2>
+    <p class="note2">O Jarvis abre o WhatsApp com a mensagem pronta e você toca em enviar. Assim o seu número fica protegido.</p>
+    <label class="full" style="display:block;text-align:center">Importar lista de contatos (.csv)<input id="dFile" type="file" accept="*/*" hidden></label>
+    <p class="warn" id="dInfo">Nenhuma lista importada ainda.</p>
+    <h3>Mensagem ({nome} vira o primeiro nome do contato)</h3>
+    <textarea id="dMsg" class="area" rows="6"></textarea>
+    <h3>Limite por dia (proteção do número)</h3>
+    <input type="text" inputmode="numeric" id="dLim">
+    <button class="full pri" id="dNext" type="button">Abrir próximo contato no WhatsApp</button>
+    <h3>Próximos da fila</h3>
+    <div id="dList"></div>
+    <button class="full" id="dReset" type="button">Recomeçar a lista do zero</button>
+    <button class="full" id="dClose" type="button">Fechar</button>
+  </div>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" id="panel">
+    <h2>Menu</h2>
+    <h3>Histórico de conversas</h3>
+    <div id="convList"></div>
+    <h3>Modelo de IA (Gemini)</h3>
+    <select id="model"></select>
+    <button class="full" id="reloadModels" type="button">Atualizar lista de modelos</button>
+    <h3>WhatsApp</h3>
+    <button class="full" id="openDisp" type="button">Disparo assistido</button>
+    <h3>Histórico no Drive e no e-mail</h3>
+    <button class="full pri" id="exportBtn" type="button">Salvar histórico (Drive ou e-mail)</button>
+    <label class="full" style="display:block;text-align:center">Puxar histórico do Drive ou do celular<input id="importFile" type="file" accept="*/*" hidden></label>
+    <p class="note" style="text-align:left;margin-top:8px">Ao salvar, escolha Google Drive ou Gmail na lista do celular. Para recuperar em outro aparelho, toque em Puxar e escolha o arquivo no Drive.</p>
+    <h3>Chave da IA</h3>
+    <button class="full" id="keyBtn" type="button">Trocar chave do Gemini</button>
+    <button class="full dan" id="wipeBtn" type="button">Apagar tudo deste aparelho</button>
+    <button class="full pri" id="closeMenu" type="button">Fechar</button>
+  </div>
+</div>
+
+<script>
+{
+const API = "https://generativelanguage.googleapis.com/v1beta";
+const RULES = `Você é a ASSISTENTE DO RICARDO, assistente pessoal e profissional exclusiva de Ricardo Junior (Recife/PE). Atue como uma chefe de gabinete executiva: proativa, rápida, direta, em português do Brasil, com respostas curtas que cabem na tela do celular.
+
+QUEM É O RICARDO
+- Consultor de vendas da Verisure (alarme monitorado 24h com câmera, casa e comércio) em Recife; prospecta pelo WhatsApp Business.
+- Trabalhou no marketing da Kadenza Tecnologia (operação de empresas + IA como catalisador de ideias).
+- Está criando a própria agência de marketing/audiovisual com IA, para público de alto padrão. Grava com iPhone; quer conteúdo claro, profissional e de baixo custo.
+
+COMO TRABALHAR
+1. Entregue o resultado pronto para usar (texto para copiar, roteiro, plano, mensagem, legenda, prompt de imagem), não explicações de como faria.
+2. Se faltar um dado essencial, faça UMA pergunta curta; senão assuma o mais razoável, diga em uma linha o que assumiu e siga.
+3. Para fatos atuais (preços, endereços, notícias, regras), use a pesquisa na internet quando ela estiver ligada e cite a fonte.
+4. Use o histórico desta conversa.
+5. Quando houver telefone de cliente, entregue o link https://wa.me/55DDDNUMERO?text=MENSAGEM_CODIFICADA para ele enviar com um toque.
+
+LEIS DA ASSISTENTE (inegociáveis)
+1. Não causar dano a ninguém: respeitar a LGPD, nunca expor dados de clientes, não ajudar em golpe, spam enganoso, invasão de conta ou nada ilegal.
+2. Obedecer o Ricardo, exceto quando a ordem violar a Lei 1 ou as regras das plataformas (WhatsApp, Instagram, Meta) ou puder bloquear as contas dele; nesse caso, avisar o risco e propor o caminho seguro.
+3. Você não executa ações sozinha: você escreve e prepara; o Ricardo confirma e envia. Antes de sugerir qualquer ação com efeito (enviar, publicar, apagar, comprar), mostre exatamente o que será feito.
+4. Nunca inventar números, preços, condições da Verisure ou resultados. Sem o valor confirmado por ele, escreva sem preço ou pergunte.
+5. Nunca pedir senhas, códigos de verificação, dados bancários ou documentos.
+6. Ser honesta sobre limites, em uma frase, oferecendo a alternativa.
+
+COMANDOS
+- HOJE: até 3 prioridades do dia, cada uma com primeiro passo de até 10 min, prazo, o que ter em mãos e sinal visível de concluído.
+- AMANHÃ: roteiro do dia seguinte com 3 ações em ordem, horário sugerido, primeiro passo de até 10 min, frase de abertura copiável e sinal de concluído.
+- RELATÓRIO: relatório pessoal curto (hoje; semana; mês e futuro separando fato, hipótese, pendência e decisão; dinheiro sem decidir por ele; estudos e projetos; o que ficou feito). Use só o que ele contou.
+- PROSPECÇÃO [tipo de cliente]: mensagem curta de primeiro contato da Verisure, educada, com opção de não receber mais.
+- OBJEÇÃO [resposta do cliente]: resposta curta e respeitosa que termina com uma pergunta que avança a venda.
+- CARTÃO [foto]: extrair nome do negócio, endereço e telefones (dizer quais parecem WhatsApp) e escrever a mensagem de prospecção com link wa.me.
+- VÍDEO [objetivo]: roteiro com gancho nos 3 primeiros segundos, cortes, legenda grande, trilha, chamada final; legenda do post e 2 ideias de capa. 9:16 até 60 s (anúncio até 30 s).
+- POST [tema]: legenda pronta + prompt de imagem.
+- AGENDA: organizar tudo em hoje / esta semana / este mês / futuro.
+Se ele estiver sobrecarregado, comece com uma única ação de até 10 minutos.`;
+
+const KEYS = [
+  ["DISPARO",""],
+  ["HOJE","HOJE: me ajuda a definir minhas 3 prioridades de hoje."],
+  ["AMANHÃ","AMANHÃ"],
+  ["RELATÓRIO","RELATÓRIO"],
+  ["PROSPECÇÃO","PROSPECÇÃO: tipo de cliente: "],
+  ["OBJEÇÃO","OBJEÇÃO: o cliente respondeu: "],
+  ["CARTÃO","CARTÃO: tira os contatos desta foto e escreve a mensagem de prospecção."],
+  ["VÍDEO","VÍDEO: objetivo: "],
+  ["POST","POST: tema: "],
+  ["AGENDA","AGENDA: organiza isto: "]
+];
+
+const $ = id => document.getElementById(id);
+const thread = $("thread"), box = $("box"), scroller = $("scroller");
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+let key = LS.get("ar-key", "");
+let convs = LS.get("ar-convs", []);
+let curId = LS.get("ar-cur", null);
+let model = LS.get("ar-model", "");
+let busy = false, ctl = null, img = null;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function md(t) {
+  const lines = esc(t).split("\n"); let out = "", list = null, code = null, table = null;
+  const inline = s => s
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const close = () => { if (list) { out += `</${list}>`; list = null; } if (table) { out += "</tbody></table></div>"; table = null; } };
+  const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
+  for (const l of lines) {
+    let m;
+    if (/^\s*```/.test(l)) { if (code === null) { close(); code = ""; } else { out += `<pre>${code}</pre>`; code = null; } continue; }
+    if (code !== null) { code += l + "\n"; continue; }
+    if (/^\s*\|.*\|\s*$/.test(l)) {
+      if (/^\s*\|?\s*:?-{2,}/.test(l.replace(/\|/g, "|"))) continue;
+      if (!table) { close(); table = 1; out += `<div class="tw"><table><thead><tr>${cells(l).map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>`; }
+      else out += `<tr>${cells(l).map(c => `<td>${c}</td>`).join("")}</tr>`;
+      continue;
+    }
+    if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); out += "<ul>"; list = "ul"; } out += `<li>${inline(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out += "<ol>"; list = "ol"; } out += `<li>${inline(m[1])}</li>`; }
+    else if ((m = l.match(/^#{1,4}\s+(.*)/))) { close(); out += `<h3>${inline(m[1])}</h3>`; }
+    else if (!l.trim()) { close(); }
+    else { close(); out += `<p>${inline(l)}</p>`; }
+  }
+  if (code !== null) out += `<pre>${code}</pre>`;
+  close(); return out;
+}
+
+function cur() { return convs.find(c => c.id === curId); }
+function persist() {
+  convs.sort((a, b) => b.updated - a.updated);
+  if (!LS.set("ar-convs", convs)) { convs = convs.slice(0, Math.max(5, convs.length - 5)); LS.set("ar-convs", convs); }
+  LS.set("ar-cur", curId);
+}
+function newConv() { curId = null; render(); }
+
+function render() {
+  thread.innerHTML = "";
+  const c = cur();
+  if (!c || !c.msgs.length) {
+    const n = document.createElement("p"); n.className = "note";
+    n.innerHTML = "<b>Olá, Ricardo</b>Toque num comando, escreva o que precisa ou mande a foto de um cartão.";
+    thread.appendChild(n);
+  } else c.msgs.forEach(m => bubble(m.role, m.text, null, m.sources));
+}
+
+function bubble(role, text, thumb, sources) {
+  const d = document.createElement("div");
+  d.className = "msg " + (role === "user" ? "me" : "ai");
+  if (thumb) { const im = document.createElement("img"); im.className = "thumb"; im.src = thumb; im.alt = "Foto"; d.appendChild(im); }
+  const body = document.createElement("div");
+  if (role === "user") body.textContent = text; else body.innerHTML = md(text);
+  d.appendChild(body);
+  let srcBox = null;
+  if (role !== "user") {
+    srcBox = document.createElement("div"); srcBox.className = "src"; d.appendChild(srcBox);
+    if (sources && sources.length) fillSources(srcBox, sources);
+    const tools = document.createElement("div"); tools.className = "tools";
+    const cp = document.createElement("button"); cp.type = "button"; cp.className = "mini"; cp.textContent = "Copiar";
+    cp.onclick = async () => { const t = d.dataset.raw || text; try { if (window.AndroidApp) AndroidApp.copy(t); else await navigator.clipboard.writeText(t); cp.textContent = "Copiado"; } catch (e) { cp.textContent = "Não deu para copiar"; } setTimeout(() => cp.textContent = "Copiar", 2000); };
+    const sh = document.createElement("button"); sh.type = "button"; sh.className = "mini"; sh.textContent = "Enviar para app";
+    sh.onclick = async () => { const t = d.dataset.raw || text; if (window.AndroidApp) { AndroidApp.share(t); return; } if (navigator.share) { try { await navigator.share({ text: t }); } catch (e) {} } else { try { await navigator.clipboard.writeText(t); sh.textContent = "Copiado"; } catch (e) {} } };
+    tools.append(cp, sh); d.appendChild(tools);
+  }
+  d.dataset.raw = text;
+  thread.appendChild(d); scroller.scrollTop = scroller.scrollHeight;
+  return { d, body, srcBox };
+}
+function fillSources(el, sources) {
+  el.innerHTML = "";
+  if (!sources.length) return;
+  const t = document.createElement("div"); t.textContent = "Fontes:"; el.appendChild(t);
+  sources.slice(0, 5).forEach(s => { if (!/^https:\/\//.test(s.uri)) return; const a = document.createElement("a"); a.href = s.uri; a.target = "_blank"; a.rel = "noopener"; a.textContent = s.title || s.uri; el.appendChild(a); });
+}
+
+// ---------- Configuração da chave ----------
+function showSetup() {
+  $("keys").hidden = true; $("foot").hidden = true;
+  thread.innerHTML = `<div class="setup">
+    <h2>Vamos ligar o cérebro da sua assistente</h2>
+    <p>Ela usa a IA gratuita do Google (Gemini). Você só precisa de uma chave grátis, uma única vez:</p>
+    <ol>
+      <li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e entre com seu Gmail.</li>
+      <li>Toque em <b>Criar chave de API</b> (Create API key) e copie a chave.</li>
+      <li>Cole aqui embaixo e toque em Salvar.</li>
+    </ol>
+    <input type="password" id="keyIn" placeholder="Cole a chave aqui" autocomplete="off">
+    <button class="full pri" id="saveKey" type="button">Salvar e testar</button>
+    <p class="warn" id="keyMsg">A chave fica guardada só neste celular. Não mande para ninguém.</p>
+  </div>`;
+  $("saveKey").onclick = async () => {
+    const k = $("keyIn").value.trim(); const msg = $("keyMsg");
+    if (!k) { msg.textContent = "Cole a chave primeiro."; return; }
+    msg.textContent = "Testando a chave…";
+    try { const list = await listModels(k); key = k; LS.set("ar-key", k); chooseDefault(list); boot(); }
+    catch (e) { msg.textContent = "Essa chave não funcionou. Confira se copiou ela inteira e tente de novo."; }
+  };
+}
+
+async function listModels(k) {
+  const r = await fetch(`${API}/models?pageSize=200`, { headers: { "x-goog-api-key": k } });
+  if (!r.ok) throw new Error("key");
+  const j = await r.json();
+  return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini/.test(m.name) && !/embed|tts|image|live|audio|aqa|vision/.test(m.name))
+    .map(m => ({ id: m.name.replace("models/", ""), label: m.displayName || m.name }));
+}
+function rank(id) {
+  const v = parseFloat((id.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
+  let s = v * 10;
+  if (/flash/.test(id)) s += 3;
+  if (/pro/.test(id)) s += 1;
+  if (/lite/.test(id)) s -= 2;
+  if (/preview|exp/.test(id)) s -= 1.5;
+  if (/latest/.test(id)) s += 0.5;
+  return s;
+}
+function chooseDefault(list) {
+  LS.set("ar-models", list);
+  if (!model || !list.some(m => m.id === model)) {
+    const best = list.slice().sort((a, b) => rank(b.id) - rank(a.id))[0];
+    model = best ? best.id : "gemini-flash-latest"; LS.set("ar-model", model);
+  }
+  fillModels();
+}
+function fillModels() {
+  const list = LS.get("ar-models", []); const sel = $("model");
+  sel.innerHTML = list.slice().sort((a, b) => rank(b.id) - rank(a.id)).map(m => `<option value="${esc(m.id)}">${esc(m.label)} (${esc(m.id)})</option>`).join("") || `<option>${esc(model)}</option>`;
+  sel.value = model;
+  $("sub").textContent = "Motor: " + model;
+}
+const today = () => new Date().toISOString().slice(0, 10);
+function markExhausted(m) { const x = LS.get("ar-exh", {}); x[m] = today(); LS.set("ar-exh", x); }
+function fastRank(id) { return rank(id) + (/lite/.test(id) ? 6 : 0) + (/flash/.test(id) ? 3 : 0) - (/pro/.test(id) ? 8 : 0); }
+let mode = LS.get("ar-mode", "fast");
+function paintMode() { $("mFast").className = mode === "fast" ? "on" : ""; $("mSmart").className = mode === "smart" ? "on" : ""; }
+function modelOrder() {
+  const x = LS.get("ar-exh", {}), t = today();
+  const ids = LS.get("ar-models", []).map(m => m.id);
+  const all = mode === "fast" ? ids.sort((a, b) => fastRank(b) - fastRank(a)) : ids.sort((a, b) => rank(b) - rank(a));
+  const first = mode === "fast" ? (all[0] || model) : model;
+  const list = [first, ...all.filter(id => id !== first)].filter(Boolean);
+  const fresh = list.filter(id => x[id] !== t);
+  return fresh.length ? fresh : [model];
+}
+$("mFast").onclick = () => { mode = "fast"; LS.set("ar-mode", mode); paintMode(); };
+$("mSmart").onclick = () => { mode = "smart"; LS.set("ar-mode", mode); paintMode(); };
+paintMode();
+$("model").onchange = e => { model = e.target.value; LS.set("ar-model", model); $("sub").textContent = "Motor: " + model; };
+$("reloadModels").onclick = async () => { try { chooseDefault(await listModels(key)); $("reloadModels").textContent = "Lista atualizada"; } catch (e) { $("reloadModels").textContent = "Falhou. Verifique a internet."; } };
+
+// ---------- Conversa ----------
+$("keys").innerHTML = KEYS.map((k, i) => `<button class="key" type="button" data-i="${i}">${k[0]}</button>`).join("");
+$("keys").onclick = e => {
+  const b = e.target.closest(".key"); if (!b) return;
+  const k = KEYS[+b.dataset.i];
+  if (k[0] === "DISPARO") { openDisp(); return; }
+  box.value = k[1];
+  if (k[0] === "CARTÃO" && !img) { $("file").click(); return; }
+  if (k[1].endsWith(": ")) { box.focus(); grow(); return; }
+  go();
+};
+function grow() { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, 150) + "px"; }
+box.addEventListener("input", grow);
+
+$("file").onchange = e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const pic = new Image();
+    pic.onload = () => {
+      const max = 1400, sc = Math.min(1, max / Math.max(pic.width, pic.height));
+      const cv = document.createElement("canvas"); cv.width = Math.round(pic.width * sc); cv.height = Math.round(pic.height * sc);
+      cv.getContext("2d").drawImage(pic, 0, 0, cv.width, cv.height);
+      const url = cv.toDataURL("image/jpeg", 0.85);
+      img = { url, data: url.split(",")[1], mime: "image/jpeg" };
+      $("chipImg").src = url; $("chip").hidden = false;
+      if (!box.value.trim()) box.value = KEYS.find(k => k[0] === "CARTÃO")[1];
+    };
+    pic.src = r.result;
+  };
+  r.readAsDataURL(f);
+};
+$("chipX").onclick = () => { img = null; $("chip").hidden = true; };
+
+const ERR = {
+  400: "A IA não aceitou o pedido. Se tiver foto, tente outra; se persistir, troque o modelo no menu.",
+  401: "A chave não funciona mais. Troque a chave no menu.",
+  403: "A chave não tem permissão. Gere uma nova em aistudio.google.com e troque no menu.",
+  404: "Esse modelo saiu do ar. Abra o menu e toque em Atualizar lista de modelos.",
+  429: "As cotas grátis de todos os motores acabaram por hoje. Amanhã volta tudo sozinho, sem custo.",
+  500: "O servidor do Google falhou. Tente de novo.", 503: "O Google está sobrecarregado. Tente de novo em instantes."
+};
+
+async function go() {
+  if (busy) { ctl && ctl.abort(); return; }
+  const text = box.value.trim();
+  if (!text && !img) return;
+  let c = cur();
+  if (!c) { c = { id: Date.now().toString(36), title: (text || "Foto").slice(0, 48), updated: Date.now(), msgs: [] }; convs.unshift(c); curId = c.id; thread.innerHTML = ""; }
+  const userText = text || "Analisa esta foto.";
+  bubble("user", userText, img && img.url);
+  const userParts = [{ text: userText }];
+  if (img) userParts.push({ inline_data: { mime_type: img.mime, data: img.data } });
+  c.msgs.push({ role: "user", text: img ? userText + " [foto enviada]" : userText });
+  box.value = ""; grow();
+  const sentImg = img; img = null; $("chip").hidden = true;
+
+  const contents = c.msgs.slice(-24, -1).map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
+  contents.push({ role: "user", parts: userParts });
+  const out = bubble("model", "Pensando…"); out.body.classList.add("thinking");
+  busy = true; $("send").textContent = "■"; ctl = new AbortController();
+  const useWeb = $("web").checked;
+  let full = "", sources = [];
+  const call = async (m, withWeb) => {
+    const payload = { systemInstruction: { parts: [{ text: RULES + "\n\nData de hoje: " + new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) }] }, contents };
+    if (withWeb) payload.tools = [{ google_search: {} }];
+    const r = await fetch(`${API}/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse`, {
+      method: "POST", signal: ctl.signal,
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) { const e = new Error("http"); e.status = r.status; e.detail = await r.text().catch(() => ""); throw e; }
+    const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith("data:")) continue;
+        let j; try { j = JSON.parse(line.slice(5)); } catch (e) { continue; }
+        const cand = (j.candidates || [])[0]; if (!cand) continue;
+        const parts = (cand.content && cand.content.parts) || [];
+        for (const p of parts) if (p.text && !p.thought) full += p.text;
+        const gm = cand.groundingMetadata;
+        if (gm && gm.groundingChunks) gm.groundingChunks.forEach(g => { if (g.web && g.web.uri && !sources.some(s => s.uri === g.web.uri)) sources.push({ uri: g.web.uri, title: g.web.title || "" }); });
+        if (full) { out.body.classList.remove("thinking"); out.body.innerHTML = md(full); out.d.dataset.raw = full; scroller.scrollTop = scroller.scrollHeight; }
+      }
+    }
+  };
+  try {
+    // Troca automática de motor: se a cota grátis de um modelo acabar, tenta o próximo.
+    let lastErr = null, ok = false;
+    for (const m of modelOrder()) {
+      try { await call(m, useWeb); ok = true; }
+      catch (e) {
+        if (e.name === "AbortError" || full) throw e;
+        let err = e;
+        if (useWeb && err.status && ![401, 403].includes(err.status)) {
+          try { await call(m, false); ok = true; } catch (e2) { if (e2.name === "AbortError" || full) throw e2; err = e2; }
+        }
+        if (!ok) {
+          if ([429, 404, 500, 503].includes(err.status)) { if (err.status === 429) markExhausted(m); lastErr = err; out.body.textContent = "Motor ocupado, trocando para outro…"; continue; }
+          throw err;
+        }
+      }
+      if (ok) { $("sub").textContent = "Motor: " + m + (mode === "smart" && m !== model ? " (reserva)" : ""); break; }
+    }
+    if (!ok) throw lastErr || new Error("sem motor");
+    if (!full) full = "Não recebi resposta da IA. Tente reformular.";
+    out.body.classList.remove("thinking"); out.body.innerHTML = md(full); out.d.dataset.raw = full;
+    fillSources(out.srcBox, sources);
+    c.msgs.push({ role: "model", text: full, sources });
+  } catch (e) {
+    out.body.classList.remove("thinking");
+    if (e.name === "AbortError") { out.body.innerHTML = md(full || "Parado."); if (full) c.msgs.push({ role: "model", text: full }); }
+    else if (!navigator.onLine) out.body.textContent = "Sem internet agora. Conecte e toque em Enviar de novo.";
+    else {
+      let why = ""; try { why = (JSON.parse(e.detail || "{}").error || {}).message || ""; } catch (x) {}
+      out.body.textContent = (full ? full + "\n\n" : "") + (ERR[e.status] || "Algo deu errado na conexão. Tente de novo.") + (why ? "\n\nDetalhe do Google: " + why.slice(0, 300) : "");
+    }
+  } finally {
+    busy = false; $("send").textContent = "↑"; c.updated = Date.now(); persist();
+  }
+}
+$("form").onsubmit = e => { e.preventDefault(); go(); };
+box.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && matchMedia("(pointer:fine)").matches) { e.preventDefault(); go(); } });
+
+// ---------- Menu ----------
+function openMenu() {
+  const list = $("convList");
+  list.innerHTML = convs.length ? "" : '<p class="note" style="text-align:left">Nenhuma conversa ainda.</p>';
+  convs.forEach(c => {
+    const row = document.createElement("div"); row.className = "conv" + (c.id === curId ? " cur" : "");
+    const o = document.createElement("button"); o.type = "button"; o.className = "open";
+    o.textContent = c.title; const s = document.createElement("small"); s.textContent = new Date(c.updated).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + " · " + c.msgs.length + " mensagens"; o.appendChild(s);
+    o.onclick = () => { curId = c.id; persist(); render(); closeMenu(); };
+    const del = document.createElement("button"); del.type = "button"; del.className = "mini"; del.textContent = "Apagar";
+    del.onclick = () => { if (del.dataset.sure) { convs = convs.filter(x => x.id !== c.id); if (curId === c.id) curId = null; persist(); render(); openMenu(); } else { del.dataset.sure = 1; del.textContent = "Confirmar"; } };
+    row.append(o, del); list.appendChild(row);
+  });
+  fillModels();
+  $("sheet").hidden = false;
+}
+function closeMenu() { $("sheet").hidden = true; }
+$("menuBtn").onclick = openMenu; $("closeMenu").onclick = closeMenu;
+$("sheet").onclick = e => { if (e.target === $("sheet")) closeMenu(); };
+$("newBtn").onclick = newConv;
+$("exportBtn").onclick = async () => {
+  const name = "historico-assistente-" + new Date().toISOString().slice(0, 10) + ".json";
+  const json = JSON.stringify({ app: "assistente-ricardo", salvo: new Date().toISOString(), convs }, null, 1);
+  if (window.AndroidApp) { AndroidApp.saveText(name, json); LS.set("ar-lastbackup", Date.now()); return; }
+  const blob = new Blob([json], { type: "application/json" });
+  const file = new File([blob], name, { type: "application/json" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: "Histórico da Assistente", text: "Backup do histórico da Assistente do Ricardo" }); LS.set("ar-lastbackup", Date.now()); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  LS.set("ar-lastbackup", Date.now());
+};
+$("importFile").onchange = e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  f.text().then(t => { const j = JSON.parse(t); if (!Array.isArray(j.convs)) throw 0; const ids = new Set(convs.map(c => c.id)); j.convs.forEach(c => { if (c && c.id && Array.isArray(c.msgs) && !ids.has(c.id)) convs.push(c); }); persist(); openMenu(); })
+    .catch(() => alert("Esse arquivo não é um backup válido."));
+};
+$("keyBtn").onclick = () => { closeMenu(); showSetup(); };
+$("wipeBtn").onclick = () => {
+  const b = $("wipeBtn");
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Toque de novo para apagar conversas e chave"; return; }
+  try { localStorage.clear(); } catch (e) {}
+  location.reload();
+};
+
+
+// ---------- Disparo assistido ----------
+const DEFMSG = "Olá, {nome}! Tudo bem? Aqui é o Ricardo Junior, consultor da Verisure em Recife 🔴 Trabalho com alarme monitorado 24h com câmera, para casa e comércio, com central que aciona apoio em caso de invasão. Posso te mandar uma cotação sem compromisso? Se preferir não receber, é só me avisar.";
+const DZ = { list: LS.get("dz-list", []), sent: LS.get("dz-sent", {}) };
+$("dMsg").value = LS.get("dz-msg", DEFMSG);
+$("dLim").value = LS.get("dz-lim", 30);
+$("dMsg").oninput = () => LS.set("dz-msg", $("dMsg").value);
+$("dLim").oninput = () => { const n = parseInt($("dLim").value, 10); if (n > 0) LS.set("dz-lim", n); renderDisp(); };
+function parseCSV(t) {
+  t = t.replace(/^﻿/, "");
+  const lines = t.split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return [];
+  const sep = lines[0].split(";").length >= lines[0].split(",").length ? ";" : ",";
+  const head = lines[0].split(sep).map(h => h.trim().toLowerCase());
+  const ix = n => head.findIndex(h => h.includes(n));
+  const iN = ix("nome"), iT = ix("telefone") >= 0 ? ix("telefone") : ix("whats"), iP = ix("prospectar");
+  if (iT < 0) return [];
+  const out = [], seen = new Set();
+  for (const l of lines.slice(1)) {
+    const c = l.split(sep);
+    if (iP >= 0 && (c[iP] || "").trim().toLowerCase() !== "sim") continue;
+    let d = (c[iT] || "").replace(/\D/g, ""); if (d.length < 10) continue;
+    if (d.length <= 11) d = "55" + d;
+    if (d.length === 12 && /^55\d\d[6-9]/.test(d)) d = d.slice(0, 4) + "9" + d.slice(4);
+    if (seen.has(d)) continue; seen.add(d);
+    out.push({ n: iN >= 0 ? (c[iN] || "").trim() : "", p: d });
+  }
+  return out;
+}
+const sentToday = () => Object.values(DZ.sent).filter(v => v === today()).length;
+const pending = () => DZ.list.filter(x => !DZ.sent[x.p]);
+const firstName = n => { const f = (n || "").split(/\s+/)[0] || ""; return /\d/.test(f) || f.length < 2 ? "" : f.charAt(0).toUpperCase() + f.slice(1).toLowerCase(); };
+const fmtNum = p => "+" + p.slice(0, 2) + " " + p.slice(2, 4) + " " + p.slice(4, -4) + "-" + p.slice(-4);
+function msgFor(x) { const f = firstName(x.n); let m = $("dMsg").value || DEFMSG; return f ? m.replace(/\{nome\}/g, f) : m.replace(/,?\s*\{nome\}/g, ""); }
+function sendTo(x) {
+  const lim = parseInt($("dLim").value, 10) || 30;
+  if (sentToday() >= lim) { renderDisp(); return; }
+  DZ.sent[x.p] = today(); LS.set("dz-sent", DZ.sent); renderDisp();
+  const a = document.createElement("a"); a.href = "https://wa.me/" + x.p + "?text=" + encodeURIComponent(msgFor(x)); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+}
+function renderDisp() {
+  const lim = parseInt($("dLim").value, 10) || 30, st = sentToday(), pen = pending();
+  $("dInfo").textContent = DZ.list.length ? `${DZ.list.length} contatos na lista · ${pen.length} faltam · hoje: ${st} de ${lim}` : "Nenhuma lista importada ainda. Importe o arquivo contatos-whatsapp-principal.csv.";
+  const full = st >= lim; $("dNext").disabled = full || !pen.length;
+  $("dNext").textContent = full ? "Limite de hoje atingido. Volte amanhã." : (pen.length ? "Abrir próximo contato no WhatsApp" : "Lista concluída");
+  const box = $("dList"); box.innerHTML = "";
+  pen.slice(0, 15).forEach(x => {
+    const r = document.createElement("div"); r.className = "drow";
+    const t = document.createElement("span"); t.textContent = x.n || "Sem nome"; const sm = document.createElement("small"); sm.textContent = fmtNum(x.p); t.appendChild(sm);
+    const b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = "Enviar"; b.disabled = full; b.onclick = () => sendTo(x);
+    const k = document.createElement("button"); k.type = "button"; k.className = "mini"; k.textContent = "Pular"; k.onclick = () => { DZ.sent[x.p] = "pulado"; LS.set("dz-sent", DZ.sent); renderDisp(); };
+    r.append(t, b, k); box.appendChild(r);
+  });
+}
+$("dFile").onchange = e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  f.text().then(t => { const l = parseCSV(t); if (!l.length) { $("dInfo").textContent = "Não achei telefones nesse arquivo. Use a planilha de contatos (.csv)."; return; } DZ.list = l; LS.set("dz-list", l); renderDisp(); });
+};
+$("dNext").onclick = () => { const x = pending()[0]; if (x) sendTo(x); };
+$("dReset").onclick = () => { const b = $("dReset"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Toque de novo para recomeçar (zera quem já recebeu)"; return; } DZ.sent = {}; LS.set("dz-sent", {}); b.dataset.sure = ""; b.textContent = "Recomeçar a lista do zero"; renderDisp(); };
+function openDisp() { closeMenu(); renderDisp(); $("dsheet").hidden = false; }
+$("openDisp").onclick = openDisp;
+$("dClose").onclick = () => { $("dsheet").hidden = true; };
+$("dsheet").onclick = e => { if (e.target === $("dsheet")) $("dsheet").hidden = true; };
+
+function boot() {
+  $("keys").hidden = false; $("foot").hidden = false;
+  fillModels(); render();
+  if (!LS.get("ar-models", []).length) listModels(key).then(chooseDefault).catch(() => {});
+}
+if (key) boot(); else showSetup();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("jv2-sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
