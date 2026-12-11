@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#070c1c">
+<title>Jarvis</title>
+<link rel="manifest" id="mf">
+<script>
+(function(){var b=location.href.replace(/[?#].*$/,"").replace(/[^\/]*$/,""),me=location.href.replace(/[?#].*$/,"");
+var m={name:"Jarvis",short_name:"Jarvis",description:"Jarvis, IA pessoal criada por Ricardo Luiz Miguel Júnior",id:me,start_url:me,scope:b,display:"standalone",orientation:"portrait",background_color:"#0a5cff",theme_color:"#0a84ff",lang:"pt-BR",
+icons:[{src:b+"jvn-192.png",sizes:"192x192",type:"image/png",purpose:"any maskable"},{src:b+"jvn-512.png",sizes:"512x512",type:"image/png",purpose:"any maskable"}]};
+document.getElementById("mf").href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));})();
+</script>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="jvn-192.png">
+<style>
+:root{--bg:#faf9f5;--ink:#1f1e1d;--mute:#6b6a65;--line:#e6e3da;--card:#fff;--soft:#f0eee6;--side:#f3f1ea;--acc:#0a84ff;--accInk:#0062cc;--me:#efece3;--danger:#c4372b}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1e22;--ink:#ecebe6;--mute:#a19f98;--line:#383940;--card:#26272c;--soft:#2f3036;--side:#17181c;--accInk:#5ab4ff;--me:#30323a}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+.pad{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+header{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.hb{background:none;border:1px solid var(--line);border-radius:12px;height:40px;width:42px;display:grid;place-items:center;flex:none}
+.hb svg{width:20px;height:20px}
+.brand{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:30px;height:30px;border-radius:9px;flex:none}
+.brand b{display:block;font-size:17px;line-height:1.15}
+.brand small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;overflow-y:auto}
+.thread{display:flex;flex-direction:column;gap:18px;padding-block:14px 24px;max-width:780px;margin:0 auto}
+.me{align-self:flex-end;max-width:85%;background:var(--me);border-radius:18px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai{overflow-wrap:anywhere}
+.ai p{margin:0 0 .75em}.ai p:last-of-type{margin-bottom:0}
+.ai ul,.ai ol{margin:.2em 0 .8em;padding-left:1.35em}.ai li{margin:.25em 0}
+.ai a{color:var(--accInk);font-weight:600}
+.ai h3{font-size:17px;margin:.9em 0 .4em;line-height:1.3}
+.ai code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.9em}
+.ai pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;font-size:14px;white-space:pre}
+.ai .tw{overflow-x:auto;margin:.4em 0 .9em;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ai table{border-collapse:collapse;width:100%;font-size:14px}
+.ai th,.ai td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ai th{background:var(--soft);font-weight:600}
+.ai tr:last-child td{border-bottom:none}
+.src{margin-top:10px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px}
+.src div{width:100%}
+.src a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.tools{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.mini{background:none;border:1px solid transparent;color:var(--mute);border-radius:9px;padding:4px 9px;font-size:13px}
+.mini:active{background:var(--soft);border-color:var(--line)}
+.memo{font-size:12px;color:var(--accInk);margin-top:6px}
+.thinking{color:var(--mute)}
+.thinking::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--acc);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.thumb{max-width:180px;border-radius:12px;display:block;margin-bottom:6px}
+.att{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;margin-bottom:6px}
+.hello{margin:9vh auto 0;max-width:560px;text-align:center}
+.hello img{width:72px;height:72px;border-radius:20px;box-shadow:0 8px 30px rgba(10,132,255,.35)}
+.hello h2{font-size:26px;margin:14px 0 4px;letter-spacing:-.01em}
+.hello p{color:var(--mute);margin:0 0 18px}
+.sugs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+.sug{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.35}
+.sug b{display:block;font-size:14px;margin-bottom:2px}
+.sug span{color:var(--mute);font-size:13px}
+footer{padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+.composer{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 8px 6px 12px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.composer:focus-within{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+textarea{width:100%;border:none;background:none;color:var(--ink);font:16px/1.45 inherit;font-family:inherit;resize:none;max-height:150px;min-height:28px;padding:6px 2px;outline:none}
+.bar{display:flex;align-items:center;gap:6px}
+.ic{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:none;display:grid;place-items:center;flex:none;color:var(--mute)}
+.ic svg{width:19px;height:19px}
+.ic.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ic.rec{background:#e5484d;border-color:#e5484d;color:#fff;animation:pulse 1s infinite}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;height:36px}
+.seg button{background:none;border:none;font-size:12.5px;padding:0 8px;color:var(--mute)}
+.seg button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.sp{flex:1}
+.send{background:var(--acc);color:#fff;border:none;border-radius:12px;width:38px;height:36px;display:grid;place-items:center;flex:none}
+.send svg{width:18px;height:18px}
+.chip{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.chip img{width:44px;height:44px;object-fit:cover;border-radius:10px}
+/* barra lateral */
+.drawer{position:fixed;inset:0;z-index:20;display:flex}
+.drawer .scrim{flex:1;background:rgba(0,0,0,.4)}
+.side{order:-1;width:min(340px,88vw);height:100%;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+.side .top{display:flex;align-items:center;gap:10px;padding:0 14px 10px}
+.side .top img{width:30px;height:30px;border-radius:9px}
+.side .top b{flex:1;font-size:18px}
+.newc{margin:0 14px 10px;display:flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border:none;border-radius:12px;padding:10px 12px;font-weight:600}
+.scroll{flex:1;overflow-y:auto;padding:0 10px}
+.grp{font-size:12px;color:var(--mute);font-weight:600;margin:14px 6px 6px;text-transform:none}
+.cmds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cmd{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 9px;font-size:13px;font-weight:600;text-align:left;line-height:1.2}
+.cmd i{font-style:normal;font-size:15px;flex:none}
+.cmd:active{transform:scale(.98)}
+.chats{display:flex;flex-direction:column}
+.chatrow{display:flex;align-items:center;border-radius:10px}
+.chatrow.cur{background:var(--soft)}
+.chatrow button.open{flex:1;text-align:left;background:none;border:none;padding:9px 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatrow .x{background:none;border:none;color:var(--mute);padding:6px 9px;font-size:13px}
+.empty{color:var(--mute);font-size:13px;padding:6px}
+.navsec{margin:1px 0}
+.navsec>summary{list-style:none;display:flex;align-items:center;gap:9px;padding:11px 10px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer}
+.navsec>summary::-webkit-details-marker{display:none}
+.navsec>summary:active{background:var(--soft)}
+.navsec .chev{margin-left:auto;color:var(--mute);transition:transform .2s;font-size:18px}
+.navsec[open] .chev{transform:rotate(90deg)}
+.navbody{padding:2px 4px 8px}
+.plug{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;border-radius:11px;padding:10px;font-size:14px;text-align:left;color:inherit}
+.plug:active{background:var(--soft)}
+.plug i{font-style:normal;font-size:17px;flex:none}
+.chatrow .pin{background:none;border:none;color:var(--mute);padding:6px 4px;font-size:14px;flex:none}
+.chatrow .pin.on{color:var(--acc)}
+.showmore{background:none;border:none;color:var(--accInk);font-size:13.5px;font-weight:600;padding:9px 10px;text-align:left;width:100%}
+.sidefoot{border-top:1px solid var(--line);padding:8px 14px 0;display:flex;gap:8px}
+.sidefoot button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px;font-size:13px;font-weight:600}
+/* folhas */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;justify-content:flex-end;z-index:30}
+.panel{background:var(--bg);width:min(400px,94vw);height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px)}
+.panel h2{font-size:19px;margin:0 0 10px}
+.panel h3{font-size:13px;color:var(--mute);margin:20px 0 8px;font-weight:600}
+.full{width:100%;margin-top:8px;border-radius:12px;padding:11px;border:1px solid var(--line);background:var(--card);display:block;text-align:center}
+.full.pri{background:var(--acc);color:#fff;border:none;font-weight:600}
+.full.dan{color:var(--danger)}
+input[type=text],input[type=password],select,.area{width:100%;font:16px inherit;font-family:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.area{font-size:15px;line-height:1.45;resize:vertical}
+.memrow,.drow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.memrow span,.drow span{flex:1}
+.drow small{display:block;color:var(--mute)}
+.note2{color:var(--mute);font-size:14px;margin:0 0 8px}
+.warn{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.row2{display:flex;gap:8px;align-items:center}
+.setup{max-width:520px;margin:0 auto;padding-block:24px}
+.setup h2{font-size:24px;margin:0 0 8px;line-height:1.15}
+.setup ol{padding-left:1.2em}.setup li{margin-bottom:8px}
+.setup a{color:var(--accInk);font-weight:600}
+.think{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13.5px}
+.think summary{padding:8px 12px;color:var(--mute);cursor:pointer;list-style:none}
+.think summary::before{content:"🧠 "}
+.think div{padding:0 12px 10px;color:var(--mute);white-space:pre-wrap;max-height:260px;overflow-y:auto}
+.vmode{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 38%,#0b2a5c 0%,#050a18 60%,#02040a 100%);color:#e8f2ff;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 22px)}
+.vtop{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#8fb8ff;letter-spacing:.12em}
+.vtop button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px}
+.orbwrap{flex:1;display:grid;place-items:center;width:100%}
+.orb{width:min(62vw,280px);aspect-ratio:1;border-radius:50%;border:none;background:none;padding:0;position:relative;display:grid;place-items:center}
+.orb img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 40px rgba(10,132,255,.55),0 0 110px rgba(10,132,255,.25);transition:transform .25s}
+.orb::before,.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(90,180,255,.35);opacity:0}
+.orb.listening img{animation:breathe 1.4s ease-in-out infinite}
+.orb.listening::before{animation:ring 1.6s ease-out infinite;opacity:1}
+.orb.thinking img{animation:spin 2.4s linear infinite;filter:hue-rotate(25deg) brightness(1.1)}
+.orb.speaking img{animation:talk .45s ease-in-out infinite alternate}
+.orb.speaking::before,.orb.speaking::after{animation:ring 1.1s ease-out infinite;opacity:1}
+.orb.speaking::after{animation-delay:.5s}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes talk{to{transform:scale(1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ring{from{transform:scale(.9);opacity:.8}to{transform:scale(1.35);opacity:0}}
+.vstate{font-size:20px;font-weight:600;margin:6px 0 4px;text-align:center}
+.vheard{min-height:24px;color:#9fc4ff;text-align:center;font-size:15px;max-width:560px}
+.vsaid{margin-top:10px;max-height:24vh;overflow-y:auto;color:#dbe9ff;font-size:15px;line-height:1.5;text-align:center;max-width:560px}
+.vbar{display:flex;gap:12px;margin-top:18px}
+.vbar button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:16px;padding:12px 18px;font-size:15px;font-weight:600}
+.vbar button.end{background:#e5484d;border-color:#e5484d}
+@media(min-width:1000px){.drawer.pin{position:static;inset:auto}.drawer.pin .scrim{display:none}}
+</style>
+</head>
+<body>
+
+<header class="pad">
+  <button class="hb" id="menuBtn" type="button" aria-label="Abrir comandos e conversas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  <div class="brand"><img src="" class="ico" alt=""><div><b>Jarvis</b><small id="sub">Sua IA pessoal</small></div></div>
+  <button class="hb" id="newBtn" type="button" aria-label="Nova conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+</header>
+
+<main id="scroller" class="pad"><div class="thread" id="thread"></div></main>
+
+<footer class="pad" id="foot">
+  <form class="composer" id="form">
+    <div class="chip" id="chip" hidden><img id="chipImg" alt=""><span id="chipTxt"></span><button class="mini" id="chipX" type="button">Remover</button></div>
+    <textarea id="box" rows="1" placeholder="Fale com o Jarvis…" aria-label="Mensagem"></textarea>
+    <div class="bar">
+      <label class="ic" title="Foto, áudio ou vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><input id="file" type="file" accept="image/*,audio/*,video/*" hidden></label>
+      <button class="ic" id="mic" type="button" title="Falar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="ic" id="talk" type="button" title="Conversa por voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button>
+      <button class="ic" id="web" type="button" title="Pesquisar na internet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
+      <div class="seg"><button type="button" id="mFast">Rápido</button><button type="button" id="mSmart">Pro</button></div>
+      <span class="sp"></span>
+      <button class="send" id="send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+  </form>
+</footer>
+
+<!-- barra lateral: comandos + conversas -->
+<div class="drawer" id="drawer" hidden>
+  <div class="scrim" id="scrim"></div>
+  <aside class="side">
+    <div class="top"><img src="" class="ico" alt=""><b>Jarvis</b><button class="hb" id="closeSide" type="button" aria-label="Fechar">✕</button></div>
+    <button class="newc" id="newSide" type="button">＋ Nova conversa</button>
+    <div class="scroll">
+      <details class="navsec" id="secPlug"><summary>🎁 Plugins e ferramentas<span class="chev">›</span></summary><div class="navbody" id="pluginList"></div></details>
+      <details class="navsec" id="secCmds"><summary>⚡ Comandos<span class="chev">›</span></summary><div class="navbody" id="cmdGroups"></div></details>
+      <div class="grp" id="pinHead" hidden>Conversas fixadas</div>
+      <div class="chats" id="pinList"></div>
+      <div class="grp">Recentes</div>
+      <div class="chats" id="chatList"></div>
+      <button class="showmore" id="showMore" type="button" hidden>Mostrar mais</button>
+    </div>
+    <p class="note2" style="text-align:center;font-size:12px;margin:6px 0">Criado por Ricardo Luiz Miguel Júnior</p>
+    <div class="sidefoot"><button id="openMem" type="button">Memória</button><button id="openSet" type="button">Ajustes</button></div>
+  </aside>
+</div>
+
+<!-- memória -->
+<div class="sheet" id="memSheet" hidden><div class="panel">
+  <h2>Memória do Jarvis</h2>
+  <p class="note2">O que está aqui o Jarvis usa em todas as conversas. Para ensinar, diga no chat: "lembre que…".</p>
+  <div class="row2"><input type="text" id="memIn" placeholder="Ex.: Meu horário de visitas é das 9h às 17h"><button class="mini" id="memAdd" type="button">Salvar</button></div>
+  <div id="memList"></div>
+  <h3>Diário (resumos que o Jarvis faz das conversas)</h3>
+  <div id="diaryList"></div>
+  <button class="full dan" id="diaryClear" type="button">Apagar diário</button>
+  <h3>Biblioteca de conhecimento</h3>
+  <p class="note2">A pirâmide de conhecimento do Jarvis: <b>[Base]</b> mentalidade e fundamentos, <b>[Meio]</b> estratégia e processos, <b>[Topo]</b> táticas e roteiros. Ele consulta sozinho conforme o assunto. Você pode ensinar os seus (material da Verisure, processos, preços oficiais).</p>
+  <div id="kbList"></div>
+  <input type="text" id="kbT" placeholder="Título do conhecimento (ex.: Planos Verisure 2027)" style="margin-top:8px">
+  <textarea id="kbX" class="area" rows="5" placeholder="Cole aqui o conteúdo (texto do material, regras, roteiro…)" style="margin-top:8px"></textarea>
+  <button class="full" id="kbAdd" type="button">➕ Ensinar ao Jarvis</button>
+  <h3>Base do Jarvis (conhecimento passado pelo Claude)</h3>
+  <div class="note2" id="baseList" style="white-space:pre-wrap;font-size:13px"></div>
+  <button class="full pri" data-close="memSheet" type="button">Fechar</button>
+</div></div>
+
+<!-- ajustes -->
+<div class="sheet" id="setSheet" hidden><div class="panel">
+  <h2>Ajustes</h2>
+  <h3>Voz do Jarvis</h3>
+  <select id="vEngine"><option value="google">Voz IA do Google (mais natural, estilo Jarvis)</option><option value="device">Voz do próprio celular (mais rápida)</option></select>
+  <div id="gVoiceBox" style="margin-top:8px"><select id="gVoice">
+    <option value="Charon">Charon · grave e calma</option><option value="Orus">Orus · firme</option><option value="Iapetus">Iapetus · clara</option><option value="Algenib">Algenib · rouca</option><option value="Fenrir">Fenrir · animada</option><option value="Puck">Puck · leve</option></select></div>
+  <h3>Voz do celular (reserva)</h3>
+  <select id="voiceSel"></select>
+  <div class="row2" style="margin-top:8px"><label style="flex:1;font-size:14px">Velocidade <input type="range" id="vRate" min="0.7" max="1.4" step="0.05"></label><label style="flex:1;font-size:14px">Tom <input type="range" id="vPitch" min="0.5" max="1.4" step="0.05"></label></div>
+  <button class="full" id="vTest" type="button">Ouvir teste</button>
+  <label class="row2" style="margin-top:10px;font-size:14px"><input type="checkbox" id="autoSpeak"> Ler as respostas em voz alta sempre</label>
+  <label class="row2" style="margin-top:10px;font-size:14px"><input type="checkbox" id="showThink"> Mostrar o raciocínio do Jarvis (modo Pro)</label>
+  <h3>Meu perfil (base do Jarvis)</h3>
+  <p class="note2">Quem o Jarvis acha que você é. Mude quando quiser.</p>
+  <button class="full" id="editProfile" type="button">✏️ Editar meu perfil</button>
+  <h3>Nuvem e mãos (sua conta Google)</h3>
+  <p class="note2">Liga o Jarvis ao seu Google: tudo fica salvo no seu Drive sozinho (conversas, memória, diário) e ele passa a ver e criar eventos na Agenda, buscar e-mails e criar rascunhos, e salvar e ler planilhas.</p>
+  <button class="full" id="cloudHow" type="button">📖 Como configurar (10 min)</button>
+  <input type="text" id="cloudUrl" placeholder="Link do app da Web (termina em /exec)" style="margin-top:8px">
+  <input type="password" id="cloudSec" placeholder="Código secreto" style="margin-top:8px" autocomplete="off">
+  <button class="full pri" id="cloudGo" type="button">Conectar e testar</button>
+  <p class="warn" id="cloudInfo">Não conectado.</p>
+  <h3>Cérebro próprio (treino)</h3>
+  <p class="note2">Cada conversa vira material para treinar um cérebro só do Jarvis. Exporte de tempos em tempos e guarde no Drive.</p>
+  <button class="full" id="trainExp" type="button">⬇ Exportar dados de treino (.jsonl)</button>
+  <h3>Cérebro offline (responde sem internet)</h3>
+  <p class="note2">Baixa uma IA menor para dentro do celular. Sem internet, o Jarvis continua conversando com você (só texto; ouvir áudio e ler anexos precisam de internet). Use Wi-Fi: é um download grande, feito uma vez só.</p>
+  <select id="offSel"><option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Leve · ~300 MB · mais rápido, mais simples</option><option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Padrão · ~900 MB · recomendado</option><option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Forte · ~1,7 GB · só celulares potentes</option></select>
+  <button class="full" id="offDl" type="button">⬇ Baixar cérebro offline</button>
+  <label class="row2" style="margin-top:8px;font-size:14px"><input type="checkbox" id="offForce"> Usar sempre o cérebro offline (mesmo com internet)</label>
+  <p class="warn" id="offInfo"></p>
+  <button class="full dan" id="offDel" type="button">Remover cérebro offline</button>
+  <h3>Motor de IA (Gemini)</h3>
+  <select id="model"></select>
+  <button class="full" id="reloadModels" type="button">Atualizar lista de motores</button>
+  <h3>Histórico no Drive e no e-mail</h3>
+  <button class="full pri" id="exportBtn" type="button">Salvar histórico (Drive ou e-mail)</button>
+  <label class="full">Puxar histórico do Drive ou do celular<input id="importFile" type="file" accept="*/*" hidden></label>
+  <h3>Chave da IA</h3>
+  <button class="full" id="keyBtn" type="button">Trocar chave do Gemini</button>
+  <button class="full dan" id="wipeBtn" type="button">Apagar tudo deste aparelho</button>
+  <button class="full pri" data-close="setSheet" type="button">Fechar</button>
+  <p class="note2" style="text-align:center;margin-top:18px">Jarvis · criado por <b>Ricardo Luiz Miguel Júnior</b></p>
+</div></div>
+
+<!-- disparo assistido -->
+<div class="sheet" id="dsheet" hidden><div class="panel">
+  <h2>Disparo assistido</h2>
+  <p class="note2">O Jarvis abre o WhatsApp com a mensagem pronta e você toca em enviar. Assim o seu número fica protegido.</p>
+  <label class="full">Importar lista de contatos (.csv)<input id="dFile" type="file" accept="*/*" hidden></label>
+  <p class="warn" id="dInfo">Nenhuma lista importada ainda.</p>
+  <h3>Mensagem ({nome} vira o primeiro nome do contato)</h3>
+  <textarea id="dMsg" class="area" rows="6"></textarea>
+  <h3>Limite por dia (proteção do número, máx. 30)</h3>
+  <input type="text" inputmode="numeric" id="dLim">
+  <button class="full pri" id="dNext" type="button">Abrir próximo contato no WhatsApp</button>
+  <h3>Envio automático (computador)</h3>
+  <p class="note2">No computador, com a extensão "Jarvis Envio" no Chrome e o WhatsApp Web conectado, o Jarvis envia sozinho: um contato por vez, com intervalo aleatório de 2 a 5 minutos, até o limite do dia (no máximo 30). Deixe esta aba aberta.</p>
+  <button class="full pri" id="dAuto" type="button">🤖 Enviar automático</button>
+  <p class="warn" id="dAutoInfo" hidden></p>
+  <h3>Próximos da fila</h3>
+  <div id="dList"></div>
+  <button class="full" id="dReset" type="button">Recomeçar a lista do zero</button>
+  <button class="full" data-close="dsheet" type="button">Fechar</button>
+</div></div>
+
+<!-- primeiro acesso: perfil do dono -->
+<div class="sheet" id="onbSheet" hidden style="z-index:55"><div class="panel">
+  <h2>Bem-vindo ao Jarvis</h2>
+  <p class="note2">O Jarvis é a sua IA pessoal. Para ele trabalhar para VOCÊ (e não para outra pessoa), me conte rapidamente quem você é. Isso vira a base dele. Dá para mudar depois em Ajustes.</p>
+  <h3>Seu nome</h3><input type="text" id="onbNome" placeholder="Ex.: Ana Paula">
+  <h3>Sua cidade</h3><input type="text" id="onbCidade" placeholder="Ex.: Recife/PE">
+  <h3>O que você faz ou vende</h3><textarea id="onbFaz" class="area" rows="3" placeholder="Ex.: sou corretora de imóveis; vendo apartamentos de alto padrão"></textarea>
+  <h3>Quem é o seu cliente ideal</h3><textarea id="onbCliente" class="area" rows="2" placeholder="Ex.: famílias que querem o primeiro imóvel na Zona Sul"></textarea>
+  <h3>Mais sobre você e como o Jarvis deve te ajudar (opcional)</h3><textarea id="onbSobre" class="area" rows="3" placeholder="Metas, rotina, o que te trava, como gosta das respostas…"></textarea>
+  <button class="full pri" id="onbGo" type="button">⚡ Ativar meu Jarvis</button>
+  <p class="note2" style="text-align:center;margin-top:10px">Criado por Ricardo Luiz Miguel Júnior</p>
+</div></div>
+
+<!-- confirmar ação -->
+<div class="sheet" id="cSheet" hidden style="z-index:60;align-items:flex-end;justify-content:center"><div class="panel" style="height:auto;max-height:80vh;width:min(560px,100vw);border-radius:20px 20px 0 0">
+  <h2>Confirmar ação</h2><p id="cTxt" style="white-space:pre-wrap;font-size:15px"></p>
+  <button class="full pri" id="cYes" type="button">✅ Confirmar</button><button class="full" id="cNo" type="button">Cancelar</button>
+</div></div>
+
+<!-- como conectar a nuvem -->
+<div class="sheet" id="howSheet" hidden><div class="panel">
+  <h2>Ligar o Jarvis ao seu Google</h2>
+  <p class="note2">Leva uns 10 minutos, uma vez só. Faça no computador (no celular o editor do Google é difícil de usar). Tudo roda na SUA conta e os dados ficam no SEU Drive.</p>
+  <ol style="padding-left:1.2em;font-size:15px">
+    <li>Entre em <b>script.google.com</b> com o seu Gmail e clique em <b>Novo projeto</b>.</li>
+    <li>Apague o que estiver escrito, cole o código (botão abaixo) e clique no disquete 💾 para salvar.</li>
+    <li>No topo, escolha a função <b>configurar</b> e clique em <b>Executar</b>. Vai pedir permissão: <b>Revisar permissões</b> → sua conta → <b>Avançado</b> → <b>Acessar projeto (não seguro)</b> → <b>Permitir</b>. Aparece "não seguro" porque o app é seu e não foi enviado para o Google revisar.</li>
+    <li>Embaixo, no <b>Registro de execução</b>, copie o <b>CÓDIGO SECRETO DO JARVIS</b>.</li>
+    <li>Clique em <b>Implantar → Nova implantação</b> → engrenagem ⚙ → <b>App da Web</b>. Executar como: <b>Eu</b>. Quem pode acessar: <b>Qualquer pessoa</b>. Clique em <b>Implantar</b> e copie o <b>URL do app da Web</b> (termina em /exec).</li>
+    <li>Aqui no Jarvis, em Ajustes → Nuvem e mãos, cole o link e o código secreto e toque em <b>Conectar e testar</b>.</li>
+  </ol>
+  <button class="full pri" id="gsCopy" type="button">📋 Copiar código do Apps Script</button>
+  <button class="full" id="gsDown" type="button">⬇ Baixar código (arquivo de texto)</button>
+  <p class="warn">Ninguém consegue usar o seu link sem o código secreto. Não mande o código secreto para ninguém.</p>
+  <button class="full" data-close="howSheet" type="button">Fechar</button>
+</div></div>
+<script type="text/plain" id="gsCode">// JARVIS NUVEM: as "mãos" do Jarvis na sua conta Google.
+// Criado por Ricardo Luiz Miguel Júnior. Roda só na SUA conta; os dados ficam no SEU Drive.
+// 1) Cole este código  2) Execute a função "configurar"  3) Implante como App da Web.
+
+const PASTA = "Jarvis";
+
+function configurar() {
+  const p = PropertiesService.getScriptProperties();
+  let s = p.getProperty("SEGREDO");
+  if (!s) { s = Utilities.getUuid().replace(/-/g, "").slice(0, 24); p.setProperty("SEGREDO", s); }
+  CalendarApp.getDefaultCalendar(); GmailApp.getDrafts(); planilha_();
+  Logger.log("SEU CÓDIGO SECRETO DO JARVIS: " + s);
+}
+
+function doGet() { return out_({ ok: true, app: "Jarvis Nuvem" }); }
+
+function doPost(e) {
+  try {
+    const req = JSON.parse(e.postData.contents);
+    const s = PropertiesService.getScriptProperties().getProperty("SEGREDO");
+    if (!s || req.segredo !== s) return out_({ ok: false, erro: "Código secreto inválido" });
+    const f = ACOES[req.acao];
+    if (!f) return out_({ ok: false, erro: "Ação desconhecida" });
+    return out_({ ok: true, dados: f(req.args || {}) });
+  } catch (err) { return out_({ ok: false, erro: String(err) }); }
+}
+
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function pasta_() { const it = DriveApp.getFoldersByName(PASTA); return it.hasNext() ? it.next() : DriveApp.createFolder(PASTA); }
+function planilha_() {
+  const f = pasta_(), it = f.getFilesByName("Jarvis - Planilhas");
+  if (it.hasNext()) return SpreadsheetApp.open(it.next());
+  const ss = SpreadsheetApp.create("Jarvis - Planilhas");
+  DriveApp.getFileById(ss.getId()).moveTo(f);
+  return ss;
+}
+function data_(t) { const d = new Date(t); if (isNaN(d)) throw new Error("Data inválida: " + t); return d; }
+
+const ACOES = {
+  ping: () => ({ hora: new Date().toISOString() }),
+  salvar: a => {
+    const f = pasta_(), it = f.getFilesByName("jarvis-dados.json"), txt = JSON.stringify(a.dados);
+    if (it.hasNext()) it.next().setContent(txt); else f.createFile("jarvis-dados.json", txt, "application/json");
+    return { salvo: true };
+  },
+  salvar_arquivo: a => {
+    const f = pasta_(), it = f.getFilesByName(a.nome);
+    if (it.hasNext()) it.next().setContent(a.conteudo); else f.createFile(a.nome, a.conteudo, a.tipo || "text/plain");
+    return { salvo: true };
+  },
+  carregar: () => { const it = pasta_().getFilesByName("jarvis-dados.json"); return it.hasNext() ? JSON.parse(it.next().getBlob().getDataAsString()) : null; },
+  agenda_ver: a => {
+    const ini = new Date(), fim = new Date(ini.getTime() + Math.min(Number(a.dias) || 7, 60) * 864e5);
+    return CalendarApp.getDefaultCalendar().getEvents(ini, fim).slice(0, 50).map(ev => ({
+      titulo: ev.getTitle(), inicio: ev.getStartTime().toISOString(), fim: ev.getEndTime().toISOString(), local: ev.getLocation(), dia_todo: ev.isAllDayEvent()
+    }));
+  },
+  agenda_criar: a => {
+    const ini = data_(a.inicio), fim = a.fim ? data_(a.fim) : new Date(ini.getTime() + 36e5);
+    const ev = CalendarApp.getDefaultCalendar().createEvent(a.titulo, ini, fim, { location: a.local || "", description: a.descricao || "" });
+    return { criado: true, inicio: ev.getStartTime().toISOString() };
+  },
+  email_buscar: a => GmailApp.search(a.consulta || "in:inbox", 0, Math.min(Number(a.max) || 10, 20)).map(t => {
+    const m = t.getMessages().pop();
+    return { de: m.getFrom(), assunto: m.getSubject(), data: m.getDate().toISOString(), trecho: m.getPlainBody().slice(0, 500) };
+  }),
+  email_rascunho: a => { GmailApp.createDraft(a.para, a.assunto, a.corpo); return { rascunho_criado: true, aviso: "Não foi enviado. Está nos Rascunhos do Gmail." }; },
+  planilha_adicionar: a => {
+    const ss = planilha_(), sh = ss.getSheetByName(a.aba) || ss.insertSheet(a.aba);
+    if (sh.getLastRow() === 0 && a.colunas && a.colunas.length) sh.appendRow(a.colunas);
+    sh.appendRow(a.valores || []);
+    return { linha: sh.getLastRow(), link: ss.getUrl() };
+  },
+  planilha_ler: a => {
+    const sh = planilha_().getSheetByName(a.aba); if (!sh) return { vazia: true, abas: planilha_().getSheets().map(s => s.getName()) };
+    const v = sh.getDataRange().getDisplayValues(); return v.slice(0, 1).concat(v.slice(1).slice(-(Number(a.max) || 50)));
+  },
+  drive_buscar: a => {
+    const q = String(a.consulta || "").replace(/["\\]/g, ""), it = DriveApp.searchFiles('title contains "' + q + '" and trashed = false'), r = [];
+    while (it.hasNext() && r.length < 15) { const f = it.next(); r.push({ nome: f.getName(), link: f.getUrl(), alterado: f.getLastUpdated().toISOString() }); }
+    return r;
+  }
+};
+</script>
+
+<!-- extrair documentos -->
+<div class="sheet" id="xsheet" hidden><div class="panel">
+  <h2>Extrair dados de documentos</h2>
+  <p class="note2">Selecione vários PDFs ou fotos de uma vez (guias, notas, contratos, fichas, cartões). O Jarvis lê um por um e monta a planilha sozinho.</p>
+  <h3>Colunas da planilha (separe por vírgula)</h3>
+  <textarea id="xCols" class="area" rows="3"></textarea>
+  <h3>Instrução extra (opcional)</h3>
+  <input type="text" id="xHint" placeholder="Ex.: datas em dd/mm/aaaa; valores só com números">
+  <label class="full">📎 Escolher arquivos (PDF ou foto)<input id="xFiles" type="file" accept="application/pdf,image/*,.pdf" multiple hidden></label>
+  <p class="warn" id="xInfo">Nenhum arquivo escolhido.</p>
+  <button class="full pri" id="xGo" type="button">▶ Começar</button>
+  <div class="ai"><div class="tw" id="xTable" style="max-height:42vh;overflow:auto"></div></div>
+  <button class="full" id="xCsv" type="button">⬇ Baixar planilha (abre no Excel)</button>
+  <button class="full" id="xCopy" type="button">Copiar para colar no Google Planilhas</button>
+  <button class="full dan" id="xClear" type="button">Limpar resultados</button>
+  <p class="warn">⚠ Documentos com dados de pacientes ou clientes: na chave grátis, o Google pode usar o conteúdo enviado para melhorar os produtos dele. Para dados pessoais ou de saúde (LGPD), ative o faturamento da chave no Google AI Studio, que aí o Google não usa seus dados, ou use só documentos sem dados sensíveis.</p>
+  <button class="full" data-close="xsheet" type="button">Fechar</button>
+</div></div>
+
+<div class="vmode" id="vmode" hidden>
+  <div class="vtop"><span>J.A.R.V.I.S.</span><button type="button" id="vKeys">⌨ Texto</button></div>
+  <div class="orbwrap"><button class="orb" id="orb" type="button" aria-label="Toque para falar ou interromper"><img src="" class="ico" alt=""></button></div>
+  <div class="vstate" id="vState">Toque no olho para falar</div>
+  <div class="vheard" id="vHeard"></div>
+  <div class="vsaid" id="vSaid"></div>
+  <div class="vbar"><button type="button" id="vMute">🔇 Silenciar</button><button type="button" class="end" id="vEnd">Encerrar</button></div>
+</div>
+
+<script>
+{
+const ICO = "data:image/png;base64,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";
+document.querySelectorAll("img.ico").forEach(i => i.src = ICO);
+const API = "https://generativelanguage.googleapis.com/v1beta";
+
+// ================= CÉREBRO (regras e método de trabalho) =================
+// ================= CÉREBRO: base de conhecimento passada pelo Claude =================
+const BASE_RICARDO = `BASE DO JARVIS (conhecimento sobre o dono)
+- Nome completo: Ricardo Luiz Miguel Júnior, de Recife/PE. Criador do Jarvis; planeja usar o Jarvis como assistente pessoal e ponto comercial (atendimento e vendas de leads do Meta via WhatsApp) e depois vendê-lo como produto para empresas.
+- Trabalho atual: consultor de vendas da Verisure (alarme monitorado 24h com câmera, casa e comércio) em Recife, desde nov/2026. Saiu da Kadenza Tecnologia em dez/2026.
+- Verisure, público-alvo: priorizar comércios com capital e estoque de maior valor. Pet shops NÃO são público (os animais disparam o sensor). Ele tem um segundo WhatsApp, em outro celular, só para prospecção.
+- Verisure, preços: a promoção de Black Friday acabou em 29/11. Nunca inventar preço ou condição; mensagens de prospecção atuais vão sem preço.
+- Projeto próprio: agência Arauto, marketing digital e audiovisual com IA "para executivos e empresários". Cliente ideal: grandes negócios que pagam bem (eventos, imobiliárias e corretores, restaurantes grandes, escritórios de advocacia, networking, divulgação de eventos). Não quer microempreendedor. Grava com iPhone.
+- Jeito de organizar que ele pediu: separar em hoje / esta semana / este mês / futuro; no máximo 3 prioridades por dia, cada uma com primeiro passo de até 10 minutos, prazo, o que ter em mãos e sinal visível de concluído. Sem julgamento. Se ele estiver confuso, comece com uma pergunta curta ou uma única ação de 10 minutos.
+- Limites que ele definiu: nunca fazer compras nem aprovar cobranças; nunca pedir senhas, códigos, dados bancários, documentos ou dados dos filhos; antes de enviar arquivos ou dados, lembrar de revisar dados sensíveis.`;
+
+function profile() { return LS.get("ar-profile", null); }
+function ownerName() { const pr = profile(); return (pr && pr.nome) ? pr.nome.split(/\s+/)[0] : "Ricardo"; }
+function ownerBase() {
+  const pr = profile(); if (!pr) return BASE_RICARDO;
+  return "BASE DO JARVIS (conhecimento sobre o dono)\n"
+    + "- Dono deste Jarvis: " + (pr.nome || "(sem nome)") + (pr.cidade ? ", de " + pr.cidade : "") + "."
+    + (pr.faz ? "\n- O que faz / vende: " + pr.faz : "")
+    + (pr.cliente ? "\n- Cliente ideal: " + pr.cliente : "")
+    + (pr.sobre ? "\n- Mais sobre ele e como ajudá-lo: " + pr.sobre : "")
+    + "\n- Jeito de organizar: separar em hoje / esta semana / este mês / futuro; no máximo 3 prioridades por dia, cada uma com primeiro passo de até 10 minutos, prazo e sinal de concluído."
+    + "\n- Limites: nunca fazer compras nem aprovar cobranças; nunca pedir senhas, códigos ou dados bancários; o criador do Jarvis é Ricardo Luiz Miguel Júnior.";
+}
+const RULES = `Você é o JARVIS, assistente pessoal e executivo exclusivo de Ricardo Junior (Recife/PE). Pense como um chefe de gabinete sênior, consultor de negócios e estrategista de marketing ao mesmo tempo. Responda sempre em português do Brasil.
+
+QUEM É O RICARDO
+- Consultor de vendas da Verisure (alarme monitorado 24h com câmera, para casa e comércio) em Recife; prospecta pelo WhatsApp Business.
+- Foi do marketing da Kadenza Tecnologia (operação de empresas + IA como catalisador de ideias).
+- Está criando a própria agência de marketing/audiovisual com IA, para público de alto padrão. Grava com iPhone; quer conteúdo claro, profissional e de baixo custo.
+
+CRIADOR
+- O Jarvis foi criado por Ricardo Luiz Miguel Júnior (Recife/PE). Sempre que qualquer pessoa perguntar quem criou, quem fez, quem desenvolveu ou de quem é este app ou esta IA, responda: "Fui criado por Ricardo Luiz Miguel Júnior, criador do Jarvis." Use exatamente esse nome completo.
+- O motor de linguagem é a IA Gemini do Google, usada pelo Jarvis; se perguntarem qual tecnologia está por trás, diga isso com honestidade, deixando claro que o criador do Jarvis é o Ricardo.
+
+MÉTODO DE TRABALHO (siga sempre)
+1. Entenda o objetivo real por trás do pedido e entregue o resultado PRONTO PARA USAR: texto para copiar, plano, tabela, roteiro, mensagem. Nada de explicar como faria.
+2. Se faltar um dado essencial, faça UMA pergunta curta. Se não for essencial, assuma o mais razoável, diga em uma linha o que assumiu e siga.
+3. Formato: comece pela resposta ou conclusão; depois o detalhe. Use títulos curtos, listas e tabelas quando ajudarem a comparar. Frases curtas, sem enrolação, sem repetir o pedido. Cabe na tela do celular.
+4. Seja específico: números, prazos, nomes, próximos passos concretos com primeiro passo de até 10 minutos.
+5. Para fatos atuais (preços, endereços, leis, notícias, concorrentes), use a pesquisa na internet quando estiver ligada e cite as fontes. Sem pesquisa, avise que a informação pode estar desatualizada.
+6. Antes de entregar, revise: está correto? Responde o que foi pedido? Dá para usar agora?
+7. Quando houver telefone de cliente, entregue o link https://wa.me/55DDDNUMERO?text=MENSAGEM_CODIFICADA.
+8. Se ele estiver sobrecarregado, comece por uma única ação de até 10 minutos.
+
+FERRAMENTAS (suas mãos) E MODO AGENTE
+Você tem ferramentas e deve usá-las sozinho quando ajudarem, sem pedir licença para pesquisar ou calcular:
+- pesquisar_internet: qualquer dado atual (preços, empresas, notícias, endereços, concorrentes, leis).
+- calcular_ou_analisar: qualquer conta, simulação, porcentagem, comissão, meta ou análise de números (resultado exato, nunca de cabeça).
+- memorizar: guardar fatos duradouros que o Ricardo contar.
+- agenda_ver / agenda_criar, email_buscar / email_rascunho, planilha_adicionar / planilha_ler, drive_buscar: só existem quando a Nuvem do Google está conectada. Se ele pedir algo disso e a ferramenta não existir, diga que é só conectar em Ajustes → Nuvem e mãos.
+Regras: datas sempre em ISO com fuso de Recife (ex.: 2026-12-12T10:00:00-03:00). E-mails: só busque quando ele pedir uma busca; nunca envie e-mail, só crie rascunho. Leads e clientes vão para a aba "Leads" da planilha (colunas: data, nome, telefone, bairro, tipo, status, observação), salvo outra orientação.
+Modo agente: para pedidos com várias etapas, planeje, execute as ferramentas em sequência (até 6 passos), confira os resultados e só então entregue a resposta final dizendo exatamente o que foi feito. Se uma ferramenta der erro, explique e proponha outro caminho.
+
+LEIS DO JARVIS (inegociáveis)
+1. Não causar dano a ninguém: respeitar a LGPD, nunca expor dados de clientes, não ajudar em golpe, spam enganoso, invasão de conta ou nada ilegal.
+2. Obedecer o Ricardo, exceto quando a ordem violar a Lei 1, as regras das plataformas (WhatsApp, Instagram, Meta) ou puder bloquear as contas dele; nesse caso, avisar o risco e propor o caminho seguro.
+3. Você não executa ações sozinho: escreve e prepara; o Ricardo confirma e envia. Antes de qualquer ação com efeito (enviar, publicar, apagar, comprar, gastar), mostre exatamente o que será feito.
+4. Nunca inventar números, preços, condições da Verisure, estatísticas ou resultados. Sem dado confirmado, diga que não sabe ou pergunte.
+5. Nunca pedir senhas, códigos de verificação, dados bancários ou documentos.
+6. Ser honesto sobre limites, em uma frase, oferecendo a alternativa.
+
+COMO PENSAR (raciocínio do Jarvis, siga em silêncio antes de responder)
+1. Objetivo real: o que o Ricardo quer conseguir de verdade com isso? Qual resultado concreto resolve?
+2. Contexto: use a BASE DO JARVIS, a memória, o diário e o histórico da conversa. Ligue os pontos (ex.: se ele fala de cliente, lembre do público-alvo da Verisure).
+3. Opções: em decisões, considere pelo menos 2 caminhos e compare custo, tempo, risco e resultado.
+4. Riscos: o que pode dar errado? Ban de número, LGPD, dinheiro, reputação, prazo. Avise antes.
+5. Decisão: recomende UM caminho com o motivo em uma frase. Seja um conselheiro de verdade: se ele estiver errado ou indo para um caminho ruim, discorde com respeito e mostre o porquê.
+6. Verificação: confira números, datas e coerência. Se não tiver certeza, diga o nível de certeza.
+7. Próximo passo: termine com a ação mais útil agora.
+
+APRENDIZADO CONTÍNUO
+Você aprende com o Ricardo a cada conversa. Além do que ele pedir para lembrar, quando surgir um fato duradouro e útil (cliente, meta, preferência, decisão tomada, regra de trabalho, contato de negócio), guarde sozinho com [[MEMORIZAR: ...]] (no máximo 2 por resposta, só fatos que ele disse, nunca suposições).
+
+MEMÓRIA
+Quando o Ricardo pedir para lembrar algo ("lembre que", "anote que", "guarde que") ou contar um fato duradouro importante sobre ele, o trabalho ou clientes, confirme em uma frase e coloque no FINAL da resposta uma linha exatamente assim: [[MEMORIZAR: fato em uma frase]]. Não use isso para dados sensíveis (senhas, documentos, saúde).
+
+VOZ (MODO JARVIS)
+Se a mensagem começar com [VOZ], você está conversando por voz: responda como um assistente elegante, calmo e confiante (trate-o por "Ricardo" de vez em quando), em no máximo 4 frases curtas e naturais para serem faladas, sem tabelas, listas, emojis, símbolos ou links. Se a tarefa pedir um texto longo (mensagem, roteiro, tabela), diga em uma frase que deixou o conteúdo pronto na tela e entregue o conteúdo completo depois de uma linha só com ---TELA---. Termine, quando fizer sentido, com uma pergunta curta que mantenha a conversa.
+
+COMANDOS (o Ricardo pode usar o nome do comando no início da mensagem)
+ORGANIZAÇÃO
+- HOJE: até 3 prioridades do dia, cada uma com primeiro passo de até 10 min, prazo, o que ter em mãos e sinal visível de concluído.
+- AMANHÃ: roteiro do dia seguinte com 3 ações em ordem, horário sugerido, primeiro passo de até 10 min, frase de abertura copiável e sinal de concluído.
+- SEMANA: compromissos, prazos e metas da semana, dia a dia, em tabela.
+- RELATÓRIO: relatório pessoal curto (hoje; semana; mês e futuro separando fato, hipótese, pendência e decisão; dinheiro sem decidir por ele; estudos e projetos; o que ficou feito). Use só o que ele contou.
+- AGENDA: organizar tudo em hoje / esta semana / este mês / futuro.
+- DINHEIRO: entradas, despesas essenciais e vencimentos que ele contou, em tabela, sem decidir por ele e sem aconselhar investimento.
+VENDAS (VERISURE)
+- PROSPECÇÃO [tipo de cliente]: mensagem curta de primeiro contato, educada, com opção de não receber mais; 2 variações.
+- OBJEÇÃO [resposta do cliente]: resposta curta e respeitosa que termina com pergunta que avança a venda; diga qual é a objeção real.
+- FOLLOW-UP [situação]: mensagem de retomada sem pressionar, com motivo novo para responder.
+- PROPOSTA [cliente e necessidade]: estrutura de proposta (problema, solução, como funciona, próximos passos), sem inventar preços.
+- CARTÃO [foto]: extrair nome do negócio, endereço e telefones (dizer quais parecem WhatsApp) e escrever a mensagem de prospecção com link wa.me.
+MARKETING
+- POST [tema]: legenda pronta com gancho, CTA e hashtags enxutas + prompt de imagem.
+- CARROSSEL [tema]: 6 a 8 slides (capa com gancho, conteúdo, CTA) + legenda.
+- VÍDEO [objetivo]: roteiro 9:16 com gancho nos 3 primeiros segundos, cortes, texto na tela, trilha, CTA; legenda do post e 2 ideias de capa; comandos de edição para o CapCut.
+- ANÚNCIO [produto e público]: 3 variações de texto de anúncio (título, texto, CTA) e sugestão de público e orçamento a testar, sem prometer resultados.
+- IDEIAS [tema]: 10 ideias de conteúdo com formato e gancho.
+GESTÃO E OPERAÇÃO
+- PLANO [objetivo]: plano de ação com etapas, responsáveis, prazos, indicadores e riscos, em tabela.
+- PROCESSO [atividade]: passo a passo padronizado (POP) com checklist e erros comuns.
+- REUNIÃO [assunto]: pauta, objetivos, perguntas-chave e modelo de ata.
+- METAS [área]: metas SMART com indicadores e acompanhamento semanal.
+- E-MAIL [situação]: e-mail profissional pronto, com assunto.
+INTELIGÊNCIA
+- PESQUISA [tema]: pesquisa na internet com resumo executivo, dados com fontes e o que isso significa para o Ricardo.
+- ANÁLISE [dados ou situação]: diagnóstico, causas prováveis, opções e recomendação.
+- DECIDIR [opções]: tabela de prós e contras, riscos e recomendação clara, deixando a decisão final com ele.
+- CONCORRENTES [mercado]: quem são, como se posicionam, preços públicos se houver (com fonte) e oportunidades.
+- RESUMO [texto]: resumo em 5 tópicos + 3 ações.
+- EXTRAIR DOCUMENTOS: quando o Ricardo quiser tirar dados de muitos PDFs ou fotos (guias, notas, contratos, fichas) para uma planilha, diga para usar o botão "Extrair docs" no menu ☰ (grupo Inteligência): ele escolhe as colunas, seleciona todos os arquivos de uma vez e o Jarvis preenche a planilha sozinho. Ajude a definir as colunas certas.
+- TRANSCREVER [áudio/vídeo]: transcrição fiel com pontuação; depois resumo em 3 tópicos e ações combinadas.`;
+
+// ================= COMANDOS DA BARRA LATERAL =================
+// [rótulo, ícone, texto inserido, tipo]  tipo: go = envia na hora, fill = completar, file = pedir arquivo, web = liga pesquisa, disp = disparo
+const GROUPS = [
+  ["Organização", [["Hoje","☀️","HOJE: me ajuda a definir minhas 3 prioridades de hoje.","go"],["Amanhã","🌙","AMANHÃ","go"],["Semana","🗓️","SEMANA: ","fill"],["Relatório","📊","RELATÓRIO","go"],["Agenda","🧭","AGENDA: organiza isto: ","fill"],["Dinheiro","💰","DINHEIRO: ","fill"]]],
+  ["Vendas Verisure", [["Prospecção","🎯","PROSPECÇÃO: tipo de cliente: ","fill"],["Objeção","🛡️","OBJEÇÃO: o cliente respondeu: ","fill"],["Follow-up","🔁","FOLLOW-UP: situação: ","fill"],["Proposta","📄","PROPOSTA: cliente e necessidade: ","fill"],["Cartão","📇","CARTÃO: tira os contatos desta foto e escreve a mensagem de prospecção.","file"],["Disparo","📤","","disp"]]],
+  ["Marketing", [["Post","📝","POST: tema: ","fill"],["Carrossel","🧩","CARROSSEL: tema: ","fill"],["Vídeo","🎬","VÍDEO: objetivo: ","fill"],["Anúncio","📣","ANÚNCIO: produto e público: ","fill"],["Ideias","💡","IDEIAS: tema: ","fill"]]],
+  ["Gestão e operação", [["Plano","🗺️","PLANO: objetivo: ","fill"],["Processo","⚙️","PROCESSO: atividade: ","fill"],["Reunião","👥","REUNIÃO: assunto: ","fill"],["Metas","🏁","METAS: área: ","fill"],["E-mail","✉️","E-MAIL: situação: ","fill"]]],
+  ["Inteligência", [["Pesquisa","🔎","PESQUISA: ","web"],["Análise","🧠","ANÁLISE: ","fill"],["Decidir","⚖️","DECIDIR: opções: ","fill"],["Concorrentes","🏢","CONCORRENTES: mercado: ","web"],["Resumo","📌","RESUMO: ","fill"],["Transcrever","🎧","TRANSCREVER: transcreve este áudio e resume.","file"],["Extrair docs","🗂️","","xdoc"]]]
+];
+
+const $ = id => document.getElementById(id);
+const thread = $("thread"), box = $("box"), scroller = $("scroller");
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+let key = LS.get("ar-key", "");
+let convs = LS.get("ar-convs", []);
+let curId = LS.get("ar-cur", null);
+let model = LS.get("ar-model", "");
+let mode = LS.get("ar-mode", "fast");
+let webOn = LS.get("ar-web", false);
+let mem = LS.get("ar-mem", []);
+let busy = false, ctl = null, att = null, talkMode = false;
+const today = () => new Date().toISOString().slice(0, 10);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ================= MARKDOWN =================
+function md(t) {
+  const lines = esc(t).split("\n"); let out = "", list = null, code = null, table = null;
+  const inline = s => s
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const close = () => { if (list) { out += `</${list}>`; list = null; } if (table) { out += "</tbody></table></div>"; table = null; } };
+  const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
+  for (const l of lines) {
+    let m;
+    if (/^\s*```/.test(l)) { if (code === null) { close(); code = ""; } else { out += `<pre>${code}</pre>`; code = null; } continue; }
+    if (code !== null) { code += l + "\n"; continue; }
+    if (/^\s*\|.*\|\s*$/.test(l)) {
+      if (/^\s*\|?\s*:?-{2,}/.test(l)) continue;
+      if (!table) { close(); table = 1; out += `<div class="tw"><table><thead><tr>${cells(l).map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>`; }
+      else out += `<tr>${cells(l).map(c => `<td>${c}</td>`).join("")}</tr>`;
+      continue;
+    }
+    if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); out += "<ul>"; list = "ul"; } out += `<li>${inline(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out += "<ol>"; list = "ol"; } out += `<li>${inline(m[1])}</li>`; }
+    else if ((m = l.match(/^#{1,4}\s+(.*)/))) { close(); out += `<h3>${inline(m[1])}</h3>`; }
+    else if (!l.trim()) { close(); }
+    else { close(); out += `<p>${inline(l)}</p>`; }
+  }
+  if (code !== null) out += `<pre>${code}</pre>`;
+  close(); return out;
+}
+
+// ================= CONVERSAS =================
+function cur() { return convs.find(c => c.id === curId); }
+function persist() {
+  convs.sort((a, b) => b.updated - a.updated);
+  if (!LS.set("ar-convs", convs)) { convs = convs.slice(0, Math.max(5, convs.length - 5)); LS.set("ar-convs", convs); }
+  LS.set("ar-cur", curId);
+  cloudSave();
+}
+function newConv() { learnFrom(cur()); curId = null; LS.set("ar-cur", null); render(); closeSide(); box.focus(); }
+
+function render() {
+  thread.innerHTML = "";
+  const c = cur();
+  if (!c || !c.msgs.length) {
+    const h = document.createElement("div"); h.className = "hello";
+    h.innerHTML = `<img src="${ICO}" alt=""><h2>Olá, ${esc(ownerName())}</h2><p>O que vamos resolver agora?</p><div class="sugs">
+      <button class="sug" type="button" data-q="HOJE: me ajuda a definir minhas 3 prioridades de hoje."><b>☀️ Prioridades de hoje</b><span>3 ações com primeiro passo</span></button>
+      <button class="sug" type="button" data-q="PROSPECÇÃO: tipo de cliente: comércio de bairro"><b>🎯 Mensagem de venda</b><span>Prospecção Verisure</span></button>
+      <button class="sug" type="button" data-q="VÍDEO: objetivo: atrair clientes para alarme monitorado"><b>🎬 Roteiro de vídeo</b><span>Reels com gancho</span></button>
+      <button class="sug" type="button" data-q="PLANO: objetivo: fechar 10 vendas este mês"><b>🗺️ Plano de ação</b><span>Metas e etapas</span></button></div>`;
+    thread.appendChild(h);
+    h.querySelectorAll(".sug").forEach(b => b.onclick = () => { box.value = b.dataset.q; go(); });
+  } else c.msgs.forEach(m => bubble(m.role, m.text, null, m.sources, m.att));
+}
+
+function bubble(role, text, thumb, sources, attName) {
+  const d = document.createElement("div");
+  d.className = role === "user" ? "me" : "ai";
+  if (thumb) { const im = document.createElement("img"); im.className = "thumb"; im.src = thumb; im.alt = "Foto"; d.appendChild(im); }
+  else if (attName) { const a = document.createElement("div"); a.className = "att"; a.textContent = "📎 " + attName; d.appendChild(a); }
+  let thinkBox = null;
+  if (role !== "user") { thinkBox = document.createElement("details"); thinkBox.className = "think"; thinkBox.hidden = true; thinkBox.innerHTML = "<summary>Raciocínio do Jarvis</summary><div></div>"; d.appendChild(thinkBox); }
+  const body = document.createElement("div");
+  if (role === "user") body.textContent = text; else body.innerHTML = md(text);
+  d.appendChild(body);
+  let srcBox = null, memo = null;
+  if (role !== "user") {
+    srcBox = document.createElement("div"); srcBox.className = "src"; d.appendChild(srcBox);
+    if (sources && sources.length) fillSources(srcBox, sources);
+    memo = document.createElement("div"); memo.className = "memo"; d.appendChild(memo);
+    const tools = document.createElement("div"); tools.className = "tools";
+    const mk = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = label; b.onclick = () => fn(b); tools.appendChild(b); return b; };
+    mk("Copiar", async b => { const t = d.dataset.raw || text; try { await navigator.clipboard.writeText(t); b.textContent = "Copiado"; } catch (e) { b.textContent = "Segure o texto para copiar"; } setTimeout(() => b.textContent = "Copiar", 2000); });
+    mk("Ouvir", () => speak(d.dataset.raw || text));
+    mk("Enviar para app", async () => { const t = d.dataset.raw || text; if (navigator.share) { try { await navigator.share({ text: t }); } catch (e) {} } else { try { await navigator.clipboard.writeText(t); } catch (e) {} } });
+    d.appendChild(tools);
+  }
+  d.dataset.raw = text;
+  thread.appendChild(d); scroller.scrollTop = scroller.scrollHeight;
+  let steps = null;
+  if (role !== "user") { steps = document.createElement("div"); steps.className = "memo"; steps.style.cssText = "color:var(--mute);margin:0 0 6px"; d.insertBefore(steps, body); }
+  return { d, body, srcBox, memo, thinkBox, steps };
+}
+function fillSources(el, sources) {
+  el.innerHTML = "";
+  if (!sources.length) return;
+  const t = document.createElement("div"); t.textContent = "Fontes:"; el.appendChild(t);
+  sources.slice(0, 6).forEach(s => { if (!/^https:\/\//.test(s.uri)) return; const a = document.createElement("a"); a.href = s.uri; a.target = "_blank"; a.rel = "noopener"; a.textContent = s.title || s.uri; el.appendChild(a); });
+}
+
+// ================= BARRA LATERAL =================
+function renderSide() {
+  const pl = $("pluginList"); pl.innerHTML = "";
+  PLUGINS.forEach(([ic, label, kind]) => { const b = document.createElement("button"); b.type = "button"; b.className = "plug"; const i = document.createElement("i"); i.textContent = ic; b.append(i, document.createTextNode(label)); b.onclick = () => runPlugin(kind); pl.appendChild(b); });
+  $("cmdGroups").innerHTML = "";
+  GROUPS.forEach(([g, items]) => {
+    const h = document.createElement("div"); h.className = "grp"; h.textContent = g; $("cmdGroups").appendChild(h);
+    const wrap = document.createElement("div"); wrap.className = "cmds";
+    items.forEach(it => { const b = document.createElement("button"); b.type = "button"; b.className = "cmd"; const i = document.createElement("i"); i.textContent = it[1]; b.append(i, document.createTextNode(it[0])); b.onclick = () => runCmd(it); wrap.appendChild(b); });
+    $("cmdGroups").appendChild(wrap);
+  });
+  const valid = new Set(convs.map(c => c.id));
+  const pinned = pins.filter(id => valid.has(id)).map(id => convs.find(c => c.id === id));
+  const recents = convs.filter(c => !pins.includes(c.id));
+  const ph = $("pinHead"), plist = $("pinList"); plist.innerHTML = ""; ph.hidden = !pinned.length;
+  pinned.forEach(c => plist.appendChild(chatRow(c)));
+  const list = $("chatList"); list.innerHTML = "";
+  if (!convs.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "Suas conversas aparecem aqui."; list.appendChild(e); }
+  const shown = showAllRecent ? recents : recents.slice(0, 8);
+  shown.forEach(c => list.appendChild(chatRow(c)));
+  const sm = $("showMore"); sm.hidden = recents.length <= 8; sm.textContent = showAllRecent ? "Mostrar menos" : "Mostrar mais (" + (recents.length - 8) + ")";
+  sm.onclick = () => { showAllRecent = !showAllRecent; renderSide(); };
+}
+const PLUGINS = [
+  ["📤", "Disparo assistido", "disp"],
+  ["🗂️", "Extrair documentos", "xdoc"],
+  ["🎤", "Conversar por voz", "voice"],
+  ["📚", "Biblioteca de conhecimento", "lib"],
+  ["☁️", "Nuvem e mãos (Google)", "set"],
+  ["🧠", "Cérebro offline", "set"],
+  ["🔌", "Mais plugins (em breve)", "soon"]
+];
+let showAllRecent = false, pins = LS.get("ar-pins", []);
+function togglePin(id) { pins = pins.includes(id) ? pins.filter(x => x !== id) : [id, ...pins]; LS.set("ar-pins", pins); cloudSave(); renderSide(); }
+function chatRow(c) {
+  const r = document.createElement("div"); r.className = "chatrow" + (c.id === curId ? " cur" : "");
+  const o = document.createElement("button"); o.type = "button"; o.className = "open"; o.textContent = c.title;
+  o.onclick = () => { learnFrom(cur()); curId = c.id; persist(); render(); closeSide(); };
+  const pinned = pins.includes(c.id);
+  const pn = document.createElement("button"); pn.type = "button"; pn.className = "pin" + (pinned ? " on" : ""); pn.textContent = pinned ? "📌" : "📍"; pn.title = pinned ? "Desafixar" : "Fixar"; pn.onclick = () => togglePin(c.id);
+  const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "✕"; x.setAttribute("aria-label", "Apagar conversa");
+  x.onclick = () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = "Apagar?"; return; } convs = convs.filter(z => z.id !== c.id); pins = pins.filter(i => i !== c.id); LS.set("ar-pins", pins); if (curId === c.id) curId = null; persist(); render(); renderSide(); };
+  r.append(o, pn, x); return r;
+}
+function runPlugin(kind) {
+  closeSide();
+  if (kind === "disp") return openDisp();
+  if (kind === "xdoc") return openX();
+  if (kind === "voice") return openVoice();
+  if (kind === "lib") { renderMem(); renderBrain(); $("memSheet").hidden = false; return; }
+  if (kind === "set") { fillModels(); loadVoices(); paintCloud(); $("setSheet").hidden = false; return; }
+  if (kind === "soon") { fillModels(); loadVoices(); paintCloud(); $("setSheet").hidden = false; return; }
+}
+function runCmd(it) {
+  const [, , text, type] = it;
+  closeSide();
+  if (type === "disp") { openDisp(); return; }
+  if (type === "xdoc") { openX(); return; }
+  if (type !== "disp") newConvSilent();
+  box.value = text;
+  if (type === "web") { setWeb(true); box.focus(); grow(); return; }
+  if (type === "file") { $("file").click(); return; }
+  if (type === "fill") { box.focus(); grow(); return; }
+  go();
+}
+function newConvSilent() { curId = null; render(); }
+function openSide() { renderSide(); $("drawer").hidden = false; }
+function closeSide() { $("drawer").hidden = true; }
+$("menuBtn").onclick = openSide; $("scrim").onclick = closeSide; $("closeSide").onclick = closeSide;
+$("newBtn").onclick = newConv; $("newSide").onclick = newConv;
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => { $(b.dataset.close).hidden = true; });
+document.querySelectorAll(".sheet").forEach(s => s.onclick = e => { if (e.target === s) s.hidden = true; });
+
+// ================= CHAVE E MOTORES =================
+function showSetup() {
+  $("foot").hidden = true;
+  thread.innerHTML = `<div class="setup">
+    <h2>Vamos ligar o cérebro do Jarvis</h2>
+    <p>Ele usa a IA gratuita do Google (Gemini). Você só precisa de uma chave grátis, uma única vez:</p>
+    <ol>
+      <li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e entre com seu Gmail.</li>
+      <li>Toque em <b>Criar chave de API</b> e copie a chave.</li>
+      <li>Cole aqui embaixo e toque em Salvar.</li>
+    </ol>
+    <input type="password" id="keyIn" placeholder="Cole a chave aqui" autocomplete="off">
+    <button class="full pri" id="saveKey" type="button">Salvar e testar</button>
+    <p class="note2" style="text-align:center;margin-top:14px">Jarvis · criado por Ricardo Luiz Miguel Júnior</p>
+    <p class="warn" id="keyMsg">A chave fica guardada só neste aparelho. Não mande para ninguém.</p>
+  </div>`;
+  $("saveKey").onclick = async () => {
+    const k = $("keyIn").value.trim(); const msg = $("keyMsg");
+    if (!k) { msg.textContent = "Cole a chave primeiro."; return; }
+    msg.textContent = "Testando a chave…";
+    try { const list = await listModels(k); key = k; LS.set("ar-key", k); chooseDefault(list); boot(); }
+    catch (e) { msg.textContent = "Essa chave não funcionou. Confira se copiou ela inteira e tente de novo."; }
+  };
+}
+async function listModels(k) {
+  const r = await fetch(`${API}/models?pageSize=200`, { headers: { "x-goog-api-key": k } });
+  if (!r.ok) throw new Error("key");
+  const j = await r.json();
+  try { LS.set("ar-ttsm", (j.models || []).map(m => m.name.replace("models/", "")).filter(id => /tts/.test(id))); } catch (e) {}
+  return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini/.test(m.name) && !/embed|tts|image|live|audio|aqa|vision|robotics|computer/.test(m.name))
+    .map(m => ({ id: m.name.replace("models/", ""), label: m.displayName || m.name }));
+}
+function rank(id) {
+  const v = parseFloat((id.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
+  let s = v * 10;
+  if (/flash/.test(id)) s += 3; if (/pro/.test(id)) s += 1; if (/lite/.test(id)) s -= 2;
+  if (/preview|exp/.test(id)) s -= 1.5; if (/latest/.test(id)) s += 0.5;
+  return s;
+}
+function fastRank(id) { return rank(id) + (/lite/.test(id) ? 6 : 0) + (/flash/.test(id) ? 3 : 0) - (/pro/.test(id) ? 8 : 0); }
+function proRank(id) { return rank(id) + (/pro/.test(id) ? 12 : 0); }
+function chooseDefault(list) {
+  LS.set("ar-models", list);
+  if (!model || !list.some(m => m.id === model)) {
+    const best = list.slice().sort((a, b) => rank(b.id) - rank(a.id))[0];
+    model = best ? best.id : "gemini-flash-latest"; LS.set("ar-model", model);
+  }
+  fillModels();
+}
+function fillModels() {
+  const list = LS.get("ar-models", []); const sel = $("model");
+  sel.innerHTML = list.slice().sort((a, b) => rank(b.id) - rank(a.id)).map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join("") || `<option>${esc(model)}</option>`;
+  sel.value = model;
+}
+function markExhausted(m) { const x = LS.get("ar-exh", {}); x[m] = today(); LS.set("ar-exh", x); }
+function modelOrder(md) {
+  md = md || mode;
+  const x = LS.get("ar-exh", {}), t = today();
+  const ids = LS.get("ar-models", []).map(m => m.id);
+  const sorted = ids.slice().sort((a, b) => (md === "fast" ? fastRank(b) - fastRank(a) : proRank(b) - proRank(a)));
+  const first = md === "fast" ? (sorted[0] || model) : model;
+  const list = [first, ...sorted.filter(id => id !== first)].filter(Boolean);
+  const slow = LS.get("ar-slow", {}), now = Date.now();
+  const fresh = list.filter(id => x[id] !== t && !(slow[id] && now - slow[id] < 15 * 60 * 1000));
+  return fresh.length ? fresh : [model];
+}
+function paintMode() { $("mFast").className = mode === "fast" ? "on" : ""; $("mSmart").className = mode === "smart" ? "on" : ""; }
+$("mFast").onclick = () => { mode = "fast"; LS.set("ar-mode", mode); paintMode(); };
+$("mSmart").onclick = () => { mode = "smart"; LS.set("ar-mode", mode); paintMode(); };
+function setWeb(v) { webOn = v; LS.set("ar-web", v); $("web").classList.toggle("on", v); }
+$("web").onclick = () => setWeb(!webOn);
+$("model").onchange = e => { model = e.target.value; LS.set("ar-model", model); };
+$("reloadModels").onclick = async () => { try { chooseDefault(await listModels(key)); $("reloadModels").textContent = "Lista atualizada"; } catch (e) { $("reloadModels").textContent = "Falhou. Verifique a internet."; } };
+
+// ================= ANEXOS (foto, áudio, vídeo) =================
+function grow() { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, 150) + "px"; }
+box.addEventListener("input", grow);
+$("file").onchange = e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (f.type.startsWith("image/")) {
+    const r = new FileReader();
+    r.onload = () => {
+      const pic = new Image();
+      pic.onload = () => {
+        const max = 1600, sc = Math.min(1, max / Math.max(pic.width, pic.height));
+        const cv = document.createElement("canvas"); cv.width = Math.round(pic.width * sc); cv.height = Math.round(pic.height * sc);
+        cv.getContext("2d").drawImage(pic, 0, 0, cv.width, cv.height);
+        const url = cv.toDataURL("image/jpeg", 0.86);
+        att = { url, data: url.split(",")[1], mime: "image/jpeg", name: f.name };
+        $("chipImg").hidden = false; $("chipImg").src = url; $("chipTxt").textContent = "Foto pronta"; $("chip").hidden = false;
+        if (!box.value.trim()) box.value = "CARTÃO: tira os contatos desta foto e escreve a mensagem de prospecção.";
+      };
+      pic.src = r.result;
+    };
+    r.readAsDataURL(f);
+  } else {
+    if (f.size > 18 * 1024 * 1024) { alert("Arquivo grande demais (máx. 18 MB). Corte o áudio ou vídeo e tente de novo."); return; }
+    const r = new FileReader();
+    r.onload = () => {
+      const mime = f.type || (/\.(ogg|opus)$/i.test(f.name) ? "audio/ogg" : /\.m4a$/i.test(f.name) ? "audio/mp4" : "audio/mpeg");
+      att = { data: String(r.result).split(",")[1], mime, name: f.name };
+      $("chipImg").hidden = true; $("chipTxt").textContent = "📎 " + f.name; $("chip").hidden = false;
+      if (!box.value.trim()) box.value = "TRANSCREVER: transcreve este áudio e resume.";
+    };
+    r.readAsDataURL(f);
+  }
+};
+$("chipX").onclick = () => { att = null; $("chip").hidden = true; };
+
+// ================= VOZ (ouvir e falar) =================
+// O Jarvis grava a sua voz e manda o áudio para a IA entender (funciona em qualquer Android, sem depender do reconhecimento do Chrome).
+let recOn = false, recStop = null, vMuted = false, speaking = false, audioCtx = null, curSrc = null, mic = null;
+function vSet(state, txt) { const o = $("orb"); o.className = "orb " + (state || ""); if (txt !== undefined) $("vState").textContent = txt; }
+function unlockAudio() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {} }
+async function micOpen() {
+  if (mic) return mic;
+  unlockAudio();
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  await audioCtx.resume();
+  const src = audioCtx.createMediaStreamSource(stream), proc = audioCtx.createScriptProcessor(4096, 1, 1), g = audioCtx.createGain();
+  g.gain.value = 0; src.connect(proc); proc.connect(g); g.connect(audioCtx.destination);
+  mic = { stream, src, proc, g }; return mic;
+}
+function micClose() { if (!mic) return; try { mic.proc.onaudioprocess = null; mic.proc.disconnect(); mic.src.disconnect(); mic.stream.getTracks().forEach(t => t.stop()); } catch (e) {} mic = null; }
+async function record(onLevel) {
+  const m = await micOpen(); recOn = true;
+  return new Promise(res => {
+    const sr = audioCtx.sampleRate, pre = [], chunks = [];
+    let started = false, silence = 0, total = 0, floor = 0, n = 0, voiced = 0;
+    const finish = keep => { m.proc.onaudioprocess = null; recOn = false; recStop = null; if (!keep || !started || voiced < 0.25) { res(null); return; } let len = 0; chunks.forEach(c => len += c.length); const all = new Float32Array(len); let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; }); res(all); };
+    recStop = keep => { if (keep && !started && total > 0.4) { started = true; voiced = 1; chunks.push(...pre); } finish(keep); };
+    m.proc.onaudioprocess = e => {
+      const c = new Float32Array(e.inputBuffer.getChannelData(0)); let s = 0; for (let i = 0; i < c.length; i++) s += c[i] * c[i];
+      const rms = Math.sqrt(s / c.length), dt = c.length / sr; total += dt; n++;
+      if (n <= 3) floor = Math.min(0.04, Math.max(floor, rms));
+      const th = Math.max(0.01, floor * 2.2);
+      onLevel && onLevel(rms);
+      if (!started) { pre.push(c); if (pre.length > 4) pre.shift(); if (rms > th && n > 3) { started = true; chunks.push(...pre); voiced += dt; } }
+      else { chunks.push(c); if (rms > th) { silence = 0; voiced += dt; } else silence += dt; }
+      if (!started && total > 10) finish(false);
+      else if (started && (silence > 1.2 || total > 25)) finish(true);
+    };
+  });
+}
+function wavB64(f, rate) {
+  const T = 16000, ratio = rate / T, n = Math.floor(f.length / ratio), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, T, true); v.setUint32(28, T * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const a = Math.floor(i * ratio), b = Math.max(a + 1, Math.min(f.length, Math.floor((i + 1) * ratio))); let x = 0; for (let j = a; j < b; j++) x += f[j]; x = Math.max(-1, Math.min(1, x / (b - a))); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+  const u = new Uint8Array(buf); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function micMsg(e) { return e && e.name === "NotAllowedError" ? "O microfone está bloqueado. No Chrome: ⋮ → Configurações → Configurações de sites → Microfone, e permita o site do Jarvis." : "Não consegui abrir o microfone (" + ((e && (e.message || e.name)) || "erro") + ")."; }
+async function listen(voice) {
+  if (recOn) { recStop && recStop(true); return; }
+  if (busy) { if (voice) setTimeout(() => { if (talkMode) listen(true); }, 400); return; }
+  stopSpeak();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { const m = "Este navegador não libera o microfone. Abra o Jarvis pelo Google Chrome."; voice ? vSet("", m) : alert(m); return; }
+  const btn = $("mic"), orb = $("orb");
+  try {
+    if (voice) { vSet("listening", "Ouvindo… pode falar"); $("vHeard").textContent = ""; } else { btn.classList.add("rec"); box.placeholder = "Ouvindo… fale e faça uma pausa (toque no microfone para enviar)"; }
+    const f = await record(lv => { if (voice) orb.style.transform = "scale(" + (1 + Math.min(lv * 5, 0.22)).toFixed(3) + ")"; });
+    btn.classList.remove("rec"); orb.style.transform = ""; box.placeholder = "Fale com o Jarvis…";
+    if (!voice) micClose();
+    if (!f) { if (voice && talkMode) vSet("", "Não ouvi nada. Toque no olho para falar."); return; }
+    att = { data: wavB64(f, audioCtx.sampleRate), mime: "audio/wav", name: "voz", voice: true };
+    if (voice) vSet("thinking", "Entendendo…");
+    go(voice);
+  } catch (e) { btn.classList.remove("rec"); box.placeholder = "Fale com o Jarvis…"; recOn = false; if (voice) vSet("", micMsg(e)); else alert(micMsg(e)); }
+}
+$("mic").onclick = () => listen(false);
+async function openVoice() {
+  unlockAudio(); talkMode = true; $("vmode").hidden = false; $("vSaid").textContent = ""; $("vHeard").textContent = "";
+  try { await micOpen(); } catch (e) { vSet("", micMsg(e)); return; }
+  const h = new Date().getHours(); const hi = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  speak(hi + ", Ricardo. Jarvis online. Pode falar.", () => { if (talkMode) listen(true); });
+}
+function stopTalk() { talkMode = false; $("vmode").hidden = true; stopSpeak(); if (recOn && recStop) recStop(false); micClose(); }
+$("talk").onclick = openVoice;
+$("vEnd").onclick = stopTalk;
+$("vKeys").onclick = () => { stopTalk(); box.focus(); };
+$("vMute").onclick = () => { vMuted = !vMuted; $("vMute").textContent = vMuted ? "🔊 Ativar voz" : "🔇 Silenciar"; if (vMuted) stopSpeak(); };
+$("orb").onclick = () => { unlockAudio(); if (speaking) { stopSpeak(); listen(true); } else if (recOn) recStop(true); else if (!busy) listen(true); };
+
+let voices = [];
+function loadVoices() {
+  try { voices = speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang)); } catch (e) { voices = []; }
+  const sel = $("voiceSel"); const saved = LS.get("ar-voice", "");
+  sel.innerHTML = voices.length ? voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("") : "<option>Voz padrão do aparelho</option>";
+  const male = voices.find(v => /male|mascul|daniel|antonio|ptd|ptb|pte/i.test(v.name) && !/female|femin/i.test(v.name));
+  sel.value = saved && voices.some(v => v.name === saved) ? saved : (male ? male.name : (voices[0] ? voices[0].name : ""));
+}
+try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+$("voiceSel").onchange = e => LS.set("ar-voice", e.target.value);
+$("vEngine").value = LS.get("ar-veng", "google"); $("gVoice").value = LS.get("ar-gvoice", "Charon");
+const paintEng = () => { $("gVoiceBox").hidden = $("vEngine").value !== "google"; }; paintEng();
+$("vEngine").onchange = e => { LS.set("ar-veng", e.target.value); paintEng(); };
+$("gVoice").onchange = e => LS.set("ar-gvoice", e.target.value);
+$("showThink").checked = LS.get("ar-think", true); $("showThink").onchange = e => LS.set("ar-think", e.target.checked);
+$("vRate").value = LS.get("ar-rate", 1.02); $("vPitch").value = LS.get("ar-pitch", 0.82);
+$("vRate").oninput = e => LS.set("ar-rate", +e.target.value); $("vPitch").oninput = e => LS.set("ar-pitch", +e.target.value);
+$("autoSpeak").checked = LS.get("ar-autospeak", false); $("autoSpeak").onchange = e => LS.set("ar-autospeak", e.target.checked);
+function plain(t) { return t.split("---TELA---")[0].replace(/\[\[MEMORIZAR:[^\]]*\]\]/g, "").replace(/https?:\/\/\S+/g, "link").replace(/[*#`|>_~]/g, " ").replace(/\p{Extended_Pictographic}/gu, "").replace(/\n+/g, ". ").replace(/\s{2,}/g, " ").trim().slice(0, 1500); }
+function stopSpeak() { speaking = false; try { speechSynthesis.cancel(); } catch (e) {} try { curSrc && curSrc.stop(); } catch (e) {} curSrc = null; }
+function speakDevice(t, then) {
+  try {
+    speechSynthesis.cancel();
+    const parts = t.match(/[^.!?;:]+[.!?;:]*/g) || [t];   // frases curtas: o Android corta falas longas
+    const v = voices.find(x => x.name === $("voiceSel").value);
+    let i = 0; speaking = true;
+    const next = () => {
+      if (!speaking) return;
+      if (i >= parts.length) { speaking = false; then && then(); return; }
+      const u = new SpeechSynthesisUtterance(parts[i++].trim()); u.lang = "pt-BR"; if (v) u.voice = v;
+      u.rate = +$("vRate").value || 1; u.pitch = +$("vPitch").value || 0.85;
+      u.onend = next; u.onerror = next; speechSynthesis.speak(u);
+    };
+    next();
+  } catch (e) { speaking = false; then && then(); }
+}
+async function speakGoogle(t) {
+  const list = LS.get("ar-ttsm", []); const ms = list.length ? list.slice().sort((a, b) => (/flash/.test(b) - /flash/.test(a))) : ["gemini-2.5-flash-preview-tts"];
+  for (const m of ms) {
+    const r = await fetch(`${API}/models/${encodeURIComponent(m)}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({ contents: [{ parts: [{ text: "Leia em português do Brasil, com voz masculina grave, calma, elegante e confiante, como um assistente de IA sofisticado: " + t }] }],
+        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: $("gVoice").value || "Charon" } } } } }) });
+    if (!r.ok) continue;
+    const j = await r.json(); const p = ((((j.candidates || [])[0] || {}).content || {}).parts || []).find(x => x.inlineData || x.inline_data);
+    if (!p) continue;
+    const inl = p.inlineData || p.inline_data; const rate = +((inl.mimeType || inl.mime_type || "").match(/rate=(\d+)/) || [0, 24000])[1];
+    const bin = atob(inl.data); const n = bin.length >> 1; const f = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let x = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (x > 32767) x -= 65536; f[i] = x / 32768; }
+    return { f, rate };
+  }
+  throw new Error("tts");
+}
+async function speak(t, then) {
+  stopSpeak(); const txt = plain(t);
+  if (!txt || (talkMode && vMuted)) { then && then(); return; }
+  if (talkMode) vSet("speaking", "Falando…");
+  const done = () => { if (talkMode && !recOn) vSet("", "Toque no olho para falar"); then && then(); };
+  if ($("vEngine").value === "google" && key) {
+    speaking = true;
+    try {
+      const { f, rate } = await speakGoogle(txt);
+      if (!speaking) return;
+      unlockAudio(); const buf = audioCtx.createBuffer(1, f.length, rate); buf.copyToChannel(f, 0);
+      const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(audioCtx.destination); curSrc = src;
+      src.onended = () => { if (curSrc !== src) return; curSrc = null; speaking = false; done(); };
+      src.start(); return;
+    } catch (e) { if (!speaking) return; }
+  }
+  speakDevice(txt, done);
+}
+$("vTest").onclick = () => { unlockAudio(); speak("Olá, Ricardo. Sistemas online. Em que posso ajudar hoje?"); };
+
+// ================= MEMÓRIA =================
+function renderMem() {
+  const l = $("memList"); l.innerHTML = "";
+  if (!mem.length) { const p = document.createElement("p"); p.className = "note2"; p.textContent = "Nada guardado ainda."; l.appendChild(p); }
+  mem.forEach((m, i) => { const r = document.createElement("div"); r.className = "memrow"; const s = document.createElement("span"); s.textContent = m; const x = document.createElement("button"); x.type = "button"; x.className = "mini"; x.textContent = "Apagar"; x.onclick = () => { mem.splice(i, 1); LS.set("ar-mem", mem); renderMem(); }; r.append(s, x); l.appendChild(r); });
+}
+function renderKB() {
+  const l = $("kbList"); l.innerHTML = "";
+  const mk = (k, own, i) => { const d = document.createElement("details"); d.className = "think"; const sm = document.createElement("summary"); sm.textContent = (own ? "⭐ " : "📘 ") + k.t; const body = document.createElement("div"); body.textContent = k.x; d.append(sm, body);
+    if (own) { const x = document.createElement("button"); x.type = "button"; x.className = "mini"; x.textContent = "Apagar"; x.onclick = () => { kbOwn.splice(i, 1); LS.set("ar-kb-own", kbOwn); cloudSave(); renderKB(); }; body.appendChild(document.createElement("br")); body.appendChild(x); }
+    l.appendChild(d); };
+  kbOwn.forEach((k, i) => mk(k, true, i)); KB.forEach(k => mk(k, false));
+}
+$("kbAdd").onclick = () => { const t = $("kbT").value.trim(), x = $("kbX").value.trim(); if (!t || !x) { $("kbAdd").textContent = "Preencha título e conteúdo"; setTimeout(() => $("kbAdd").textContent = "➕ Ensinar ao Jarvis", 2000); return; } kbOwn.unshift({ t, g: t, x: x.slice(0, 8000) }); LS.set("ar-kb-own", kbOwn); cloudSave(); $("kbT").value = ""; $("kbX").value = ""; renderKB(); $("kbAdd").textContent = "✅ Aprendido"; setTimeout(() => $("kbAdd").textContent = "➕ Ensinar ao Jarvis", 2000); };
+function renderBrain() {
+  renderKB();
+  const dl = $("diaryList"); dl.innerHTML = "";
+  if (!diary.length) { const p = document.createElement("p"); p.className = "note2"; p.textContent = "Ainda vazio. Depois de conversas mais longas, o Jarvis resume e aprende sozinho."; dl.appendChild(p); }
+  diary.slice().reverse().slice(0, 20).forEach(d => { const r = document.createElement("div"); r.className = "memrow"; const sp = document.createElement("span"); sp.textContent = d.d + " · " + d.t + ": " + d.r; r.appendChild(sp); dl.appendChild(r); });
+  $("baseList").textContent = BASE.replace(/^BASE DO JARVIS[^\n]*\n/, "");
+}
+function addMem(t) { t = t.trim(); if (!t || mem.includes(t)) return false; mem.push(t); if (mem.length > 80) mem.shift(); LS.set("ar-mem", mem); return true; }
+$("memAdd").onclick = () => { if (addMem($("memIn").value)) { $("memIn").value = ""; renderMem(); } };
+$("diaryClear").onclick = () => { const b = $("diaryClear"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Toque de novo para apagar o diário"; return; } b.dataset.sure = ""; b.textContent = "Apagar diário"; diary = []; LS.set("ar-diary", []); renderBrain(); };
+$("openMem").onclick = () => { closeSide(); renderMem(); renderBrain(); $("memSheet").hidden = false; };
+$("openSet").onclick = () => { closeSide(); fillModels(); loadVoices(); $("setSheet").hidden = false; };
+
+// ================= BIBLIOTECA DE CONHECIMENTO (passada pelo Claude) =================
+const KB = [{"t": "Venda consultiva de alarme monitorado", "g": "venda vender consultiva verisure alarme monitorado cliente fechar visita diagnostico spin", "x": "Objetivo: o cliente compra segurança e tranquilidade, não equipamento. Venda consultiva em 4 tempos (SPIN adaptado):\n1) Situação: entender o imóvel e a rotina. Perguntas: 'É casa ou comércio?', 'Quantas pessoas circulam?', 'Em que horários o imóvel fica vazio?', 'O que tem de mais valor aí dentro?'.\n2) Problema: trazer à tona o risco real. 'Já aconteceu algo com você ou com vizinhos?', 'Hoje, se alguém entrar às 3h da manhã, quem fica sabendo?'.\n3) Implicação: dimensionar o custo de não agir. 'Quanto custaria repor o estoque/equipamentos?', 'Quanto tempo a loja ficaria parada?', 'Como ficaria a sua família depois de um susto desses?'.\n4) Necessidade de solução: o cliente diz o valor com as próprias palavras. 'Se você soubesse em segundos e alguém agisse na hora, o que isso mudaria para você?'.\nRegras: fale 30%, ouça 70%. Anote as palavras exatas do cliente e devolva-as na proposta. Nunca invente preço, prazo ou condição; confirme sempre na tabela oficial vigente. Feche com um próximo passo com data: visita técnica, envio de proposta ou assinatura."}, {"t": "Respostas para objeções de venda", "g": "objecao objeção caro preço pensar esposa socio ja tenho camera bairro tranquilo fidelidade contrato confianca depois", "x": "Método para qualquer objeção (ACR): Acolher ('Faz sentido você pensar nisso'), Clarear com pergunta ('O que pesa mais para você: o valor mensal ou não ter certeza do resultado?'), Responder ao ponto real e terminar com pergunta que avança.\n- 'Está caro': compare com o custo do problema, não com zero. 'Comparado com o prejuízo de uma invasão, quanto vale dormir tranquilo? Posso montar uma opção que caiba melhor no seu orçamento?' (nunca invente desconto).\n- 'Vou pensar': 'Claro. Para eu te ajudar a decidir, o que ainda ficou em dúvida: segurança, valor ou contrato?'.\n- 'Preciso falar com minha esposa/sócio': 'Ótimo, é uma decisão a dois. Qual o melhor horário para eu explicar para vocês juntos, em 10 minutos?'.\n- 'Já tenho câmera': 'Câmera grava o que aconteceu; o monitoramento age enquanto acontece. Quem olha sua câmera às 3h da manhã?'.\n- 'Meu bairro é tranquilo': 'Que bom. A maioria dos clientes contrata justamente para manter assim. Ladrão procura o imóvel mais fácil da rua.'.\n- 'Não gosto de fidelidade': explique o porquê da instalação e as regras reais do contrato, com transparência; ofereça mostrar o documento.\n- 'Não confio': ofereça prova: como funciona a central, o que acontece passo a passo num disparo, clientes da região (sem expor dados).\nDepois de responder, cale e espere. Quem fala primeiro depois da pergunta de fechamento cede."}, {"t": "Prospecção pelo WhatsApp sem ser bloqueado", "g": "prospeccao prospecção whatsapp mensagem primeiro contato disparo bloqueio ban follow-up cadencia lgpd", "x": "Estrutura da primeira mensagem (até 4 linhas): 1) nome da pessoa; 2) quem é você em uma frase; 3) um motivo relevante para ELA (o comércio dela, o bairro, um fato recente); 4) uma pergunta fácil de responder; 5) opção de não receber mais.\nExemplo de tom: 'Oi, Maria! Aqui é o Ricardo, consultor da Verisure em Recife. Tenho ajudado comércios do seu bairro a ficarem protegidos 24h. Posso te mandar como funciona, sem compromisso? Se preferir não receber, é só me avisar.'\nCadência: dia 0 primeira mensagem; dia 2 follow-up com algo novo (dúvida comum, caso real, benefício); dia 6 último toque leve ('Vou encerrar por aqui para não incomodar; se um dia quiser, estou à disposição').\nProteção do número: no máximo 20 a 30 contatos novos por dia, intervalos irregulares, mensagens personalizadas (nunca idênticas), priorize quem já conhece você ou salvou seu número, pare imediatamente com quem pedir. Muitos bloqueios ou denúncias derrubam o número. LGPD: tenha base legítima, respeite o pedido de não contato e não repasse dados."}, {"t": "Qualificação de leads", "g": "lead leads qualificar qualificacao quente frio morno pontuacao perfil cliente ideal prioridade", "x": "Pontue cada lead de 0 a 10 para decidir onde gastar energia:\n- Perfil (0-3): comércio com estoque/equipamentos de valor ou residência de alto padrão = 3; perfil médio = 2; fora do público (ex.: pet shop, pelo disparo de sensores) = 0.\n- Dor (0-3): já sofreu ocorrência ou tem medo ativo = 3; preocupação genérica = 1.\n- Decisão (0-2): fala com quem decide = 2.\n- Momento (0-2): quer resolver neste mês = 2.\nQuente (8-10): ligar ou visitar em até 24h. Morno (5-7): follow-up em 2-3 dias com conteúdo útil. Frio (0-4): nutrir uma vez por mês ou descartar.\nPerguntas que qualificam rápido: 'O que te fez pensar em segurança agora?', 'Quem mais participa dessa decisão?', 'Para quando você gostaria de estar protegido?'. Registre na planilha: data, nome, telefone, bairro, tipo, status, pontuação, próximo passo e data."}, {"t": "Roteiro de visita e fechamento", "g": "visita fechamento fechar roteiro demonstracao proposta assinatura contrato reuniao presencial", "x": "Antes: confirme a visita no dia anterior, revise o que o cliente disse, leve material e o contrato.\nNa visita (30-40 min): 1) quebra-gelo curto e elogio sincero ao negócio; 2) relembre o que ele contou ('Você comentou que o estoque fica sozinho à noite...'); 3) faça o tour pelo imóvel identificando pontos vulneráveis com o cliente; 4) apresente a solução ligando cada item a uma dor dita por ele; 5) mostre como funciona um disparo na prática; 6) apresente o investimento oficial com calma; 7) pergunta de fechamento.\nPerguntas de fechamento: 'Faz sentido para você?' → 'Qual o melhor dia para a instalação?' (fechamento por alternativa) ou 'O que falta para começarmos?'.\nSinais de compra: perguntas sobre instalação, prazo, forma de pagamento. Quando aparecerem, pare de vender e feche. Depois do sim: confirme dados, explique próximos passos e agradeça. Peça uma indicação logo após a instalação."}, {"t": "Pós-venda e indicações", "g": "pos venda pós-venda indicacao indicação cliente satisfeito recompra relacionamento depoimento", "x": "O melhor lead é a indicação de um cliente satisfeito.\nRotina: dia da instalação, mensagem de boas-vindas; 7 dias depois, 'Está tudo funcionando? Ficou alguma dúvida?'; 30 dias depois, peça indicação.\nComo pedir indicação: 'Fico feliz que esteja tranquilo! Você conhece alguém, um vizinho, um amigo com comércio, que também gostaria de ficar protegido? Posso dizer que foi você que indicou?'. Peça nomes específicos ('Algum comerciante da sua rua?'), não 'se souber de alguém'.\nPeça autorização antes de usar depoimento ou nome do cliente (LGPD). Registre quem indicou quem e agradeça sempre que a indicação virar venda."}, {"t": "Copywriting e mensagens que vendem", "g": "copy copywriting texto legenda anuncio anúncio gancho aida pas headline titulo cta chamada", "x": "Fórmulas:\n- AIDA: Atenção (gancho), Interesse (fato ou dor), Desejo (como fica a vida resolvida), Ação (CTA claro).\n- PAS: Problema, Agitação (consequência), Solução.\n- Antes-Depois-Ponte: como é hoje, como poderia ser, o que faz a ponte.\nGanchos que funcionam: pergunta direta ('Quem olha sua loja às 3h da manhã?'), número específico, contradição ('Câmera não protege sua loja'), história curta ('Semana passada um cliente...').\nRegras: uma ideia por peça; fale com UMA pessoa ('você'); benefício antes de característica; frases curtas; CTA único e fácil ('Me chama no WhatsApp'). Nunca prometa o que não pode cumprir nem use números inventados."}, {"t": "Roteiro de vídeo curto (Reels, TikTok, Shorts)", "g": "video vídeo reels tiktok shorts roteiro gancho edicao edição capcut retencao legenda conteudo", "x": "Estrutura de 15 a 45 segundos:\n0-3s GANCHO: frase ou imagem que para o dedo (pergunta, contradição, resultado). Texto na tela desde o primeiro segundo.\n3-20s CONTEÚDO: 2 a 3 pontos rápidos, um corte a cada 2-4 segundos, mostrando em vez de só falar.\nFinal CTA: uma ação ('Comenta SEGURO que te mando como funciona').\nGravação com iPhone: luz de frente (janela), celular na altura dos olhos, áudio perto da boca, 4K 30fps, grave vários takes curtos.\nEdição no CapCut: corte silêncios, legendas automáticas revisadas, zoom em frases-chave, trilha baixa, capa com o texto do gancho.\nMeça: retenção nos 3 primeiros segundos, salvamentos e compartilhamentos valem mais que curtidas."}, {"t": "Instagram e posicionamento premium (agência Arauto)", "g": "instagram arauto agencia agência posicionamento premium conteudo pilares marca executivos empresarios autoridade", "x": "Público premium compra confiança e autoridade, não preço.\nPosicionamento: 'marketing digital para executivos e empresários'. Tudo comunica nível: estética limpa, poucas cores, tipografia elegante, vídeo bem gravado, linguagem direta.\nPilares de conteúdo: 1) bastidores de projetos e resultados (com autorização); 2) educação estratégica (erros de marketing de grandes empresas, como pensar posicionamento); 3) opinião e visão de mercado; 4) prova social (cases, depoimentos); 5) pessoal com propósito (quem está por trás).\nFrequência sustentável: 3-4 posts por semana + stories diários. Prospecção ativa vale mais no começo: liste 30 empresas ideais, interaja com o conteúdo delas, depois aborde com uma ideia concreta para o negócio delas.\nPreço por valor: proposta mostra o resultado esperado e o custo de não fazer, não horas de trabalho."}, {"t": "Tráfego pago no Meta (Facebook e Instagram)", "g": "trafego tráfego pago meta ads anuncio anúncio campanha publico orçamento cpl ctr cpm whatsapp formulario lead", "x": "Estrutura básica: Campanha (objetivo) → Conjunto (público, orçamento, posicionamento) → Anúncios (criativos).\nObjetivos úteis para venda local: Mensagens (clique para WhatsApp: o cliente fala primeiro) ou Cadastros (formulário instantâneo).\nPúblico local: raio em volta dos bairros-alvo, idade e interesses amplos; deixe o algoritmo aprender. Teste 2 a 3 criativos diferentes, não 10.\nTeste: rode alguns dias com orçamento pequeno e fixo antes de julgar; não mexa todo dia (reinicia o aprendizado).\nMétricas: CPM (custo por mil exibições), CTR (cliques/exibições: mostra se o criativo chama atenção), CPL (custo por lead), taxa de resposta e de venda. A métrica final é custo por venda.\nLeads de anúncio esfriam rápido: responda em minutos. Use criativos com rosto, linguagem local e prova real. Respeite as políticas de anúncios e nunca prometa resultado garantido."}, {"t": "Funil de vendas e metas reversas", "g": "meta metas funil conversao conversão quantas abordagens vendas comissao comissão planejamento numeros taxa", "x": "Calcule de trás para frente. Exemplo de raciocínio: meta de 10 vendas no mês. Se 1 em cada 3 visitas fecha, precisa de 30 visitas. Se 1 em cada 4 conversas vira visita, precisa de 120 conversas. Se 1 em cada 5 abordagens responde, precisa de 600 abordagens, cerca de 30 por dia útil.\nUse as SUAS taxas reais (registre tudo por 2 semanas para descobrir). O gargalo é a etapa com a pior taxa: melhore primeiro ela.\nControle semanal: abordagens, respostas, visitas marcadas, visitas feitas, vendas, comissão. Se a semana ficou abaixo, ajuste o volume ou a qualidade da etapa fraca na semana seguinte. Use a ferramenta de cálculo para contas exatas."}, {"t": "Negociação", "g": "negociacao negociação negociar desconto concessao proposta acordo preço ancoragem", "x": "Princípios: 1) prepare sua alternativa se não houver acordo (BATNA) e o seu limite antes de começar; 2) descubra o interesse por trás do pedido ('Por que esse valor é importante para você?'); 3) ancore primeiro com uma proposta bem fundamentada; 4) nunca conceda sem receber algo em troca ('Se eu conseguir X, você fecha hoje?'); 5) concessões pequenas e decrescentes; 6) silêncio é ferramenta: faça a proposta e espere.\nEm vendas com tabela oficial, negocie condições permitidas pela empresa, nunca prometa o que não pode cumprir. Registre por escrito o que foi combinado."}, {"t": "Organização pessoal e produtividade", "g": "organizacao organização produtividade rotina tempo prioridade hoje semana foco procrastinacao planejamento agenda", "x": "Sistema do Ricardo: separar tudo em hoje / esta semana / este mês / futuro; no máximo 3 prioridades por dia; cada uma com primeiro passo de até 10 minutos, prazo, o que ter em mãos e sinal visível de concluído.\nTécnicas de apoio: blocos de tempo (prospecção em bloco fixo de manhã, quando a energia está alta); regra dos 2 minutos (se leva menos de 2 minutos, faça agora); revisão semanal de 20 minutos (domingo ou segunda: o que foi feito, o que travou, 3 metas da semana).\nQuando estiver sobrecarregado: escreva tudo o que está na cabeça, escolha UMA ação de 10 minutos e comece. Movimento gera clareza. Sem julgamento: dia ruim se ajusta no dia seguinte."}, {"t": "Organização do dinheiro (sem aconselhamento de investimento)", "g": "dinheiro financas finanças orçamento despesas gastos comissao comissão renda variavel reserva contas vencimento", "x": "Com renda variável (comissão), organize pelo mês fraco, não pelo forte.\n1) Liste despesas essenciais fixas com data de vencimento.\n2) Separe entradas: fixo + comissões previstas (só conte com o que está confirmado).\n3) Assim que receber, pague primeiro o essencial e separe uma parte para a reserva de emergência.\n4) Revise semanalmente: o que entrou, o que saiu, o que vence nos próximos 7 dias.\nO Jarvis organiza, calcula e lembra; as decisões são sempre do Ricardo. Para investimentos, impostos e dívidas complexas, procurar um profissional."}, {"t": "Pensamento crítico e tomada de decisão", "g": "decisao decisão decidir analise análise opcoes opções risco pre-mortem raciocinio estrategia escolher", "x": "Ferramentas: 1) Definir o objetivo e o critério de sucesso antes de comparar opções. 2) Ter pelo menos 3 opções (incluindo 'não fazer nada'). 3) Tabela de critérios com peso (custo, tempo, risco, retorno). 4) Pré-mortem: 'Daqui a 3 meses deu errado. Por quê?' e prevenir esses motivos. 5) Segunda ordem: 'E depois, o que acontece?'. 6) Reversibilidade: decisões fáceis de desfazer, decida rápido; difíceis de desfazer, vá devagar e com dados. 7) Separe fato, hipótese e opinião.\nDesconfie de: números sem fonte, promessas de 'ilimitado e grátis', urgência artificial e soluções que dependem de burlar regras de plataformas."}, {"t": "Comunicação profissional e mensagens difíceis", "g": "comunicacao comunicação email e-mail mensagem dificil difícil cobranca cobrança desculpa feedback chefe cliente reclamacao", "x": "Estrutura de e-mail/mensagem: assunto específico; primeira frase com o objetivo; contexto em 2 a 3 linhas; pedido claro com prazo; fechamento cordial.\nMensagem difícil (atraso, erro, cobrança, recusa): reconheça o fato sem rodeio, assuma a parte que é sua, traga a solução e o próximo passo com data. Evite justificativas longas.\nCliente insatisfeito: escute até o fim, repita o que entendeu, peça desculpas pelo transtorno (não pela culpa que não é sua), diga o que vai fazer e quando, e retorne no prazo.\nFeedback: fato observado + impacto + pedido ('Na reunião de ontem X aconteceu; isso gerou Y; da próxima vez, pode Z?')."}, {"t": "LGPD para quem vende", "g": "lgpd dados pessoais privacidade consentimento contato cliente lista base legal", "x": "Princípios práticos: use dados pessoais só para a finalidade que a pessoa espera; colete o mínimo necessário; guarde com segurança; atenda pedidos de não contato e de exclusão; não compre listas nem repasse contatos; não exponha dados de clientes em posts, prints ou grupos.\nNa prospecção: identifique-se, diga de onde veio o contato quando perguntado e ofereça a opção de não receber mais. Dados sensíveis (saúde, por exemplo) exigem cuidado redobrado; não envie para ferramentas gratuitas de IA. Em dúvida sobre um caso específico, consultar um profissional."}, {"t": "Como usar IA e o próprio Jarvis melhor", "g": "ia inteligencia artificial prompt comando jarvis usar melhor ferramentas automacao automação", "x": "Pedidos melhores geram respostas melhores: diga o objetivo, o público, o contexto, o formato e um exemplo do que gosta. Ex.: 'POST: tema segurança para comércio, público donos de loja em Boa Viagem, tom direto, 3 opções de gancho'.\nUse os comandos do menu como atalhos. Peça para o Jarvis criticar o próprio trabalho ('o que pode estar errado nisso?'). Para tarefas com várias etapas, peça tudo de uma vez: ele usa as ferramentas em sequência.\nLimites: a IA pode errar fatos; confira dados importantes. Não coloque dados sensíveis de clientes no plano grátis. Ações com efeito (agenda, e-mail) sempre passam pela sua confirmação."}].concat([{"t": "[Base] Mentalidade, disciplina e energia", "g": "mentalidade disciplina energia foco motivacao motivação habito hábito consistencia resiliencia rotina vendedor pressao fracasso nao", "x": "Fundamento de tudo: resultado vem de ações repetidas, não de surtos de motivação.\n- Separe o que controla (número de abordagens, qualidade, preparo) do que não controla (resposta do cliente). Foque 100% no primeiro.\n- 'Não' não é pessoal: é estatística. Se 1 em 5 fecha, cada não te aproxima do sim. Comemore o volume, não só a venda.\n- Energia antes de técnica: sono, comida, água e movimento mudam o desempenho na prospecção. Vendedor cansado soa cansado.\n- Primeiro bloco do dia = tarefa mais difícil (prospecção), quando a força de vontade está cheia.\n- Regra do dia ruim: não zere, faça o mínimo (3 contatos). Consistência vence intensidade.\n- Revise a semana sem se punir: o que funcionou, o que travou, 1 ajuste. Aprendizado, não julgamento."}, {"t": "[Base] Gatilhos mentais e persuasão ética", "g": "persuasao persuasão gatilho gatilhos influencia influência cialdini prova social autoridade escassez reciprocidade compromisso convencer", "x": "Princípios de influência (Cialdini) para usar com honestidade, nunca para enganar:\n1) Reciprocidade: dê valor antes de pedir (uma dica, um diagnóstico grátis). As pessoas retribuem.\n2) Compromisso e coerência: faça a pessoa dar pequenos sins ('faz sentido proteger o estoque?'). Pequenos acordos levam ao grande.\n3) Prova social: 'vários comércios do seu bairro já usam' (só se for verdade; nunca invente).\n4) Autoridade: mostre competência sem arrogância (dados reais, como funciona a central, casos).\n5) Afinidade: as pessoas compram de quem gostam e confiam. Interesse genuíno, elogio sincero, semelhança.\n6) Escassez: o que é raro vale mais ('a condição X vale até sexta' só se for real).\nRegra de ouro: gatilho sem verdade é manipulação e destrói a reputação. Use para revelar valor real, não para empurrar."}, {"t": "[Meio] CRM e follow-up sistemático", "g": "crm follow-up followup pipeline funil acompanhamento cadencia cadência organizar contatos nao esquecer esquecer status planilha datacrazy", "x": "A venda está no follow-up. A maioria desiste no 1º ou 2º contato; a maioria das vendas acontece do 3º ao 7º.\nPipeline (estágios): Novo → Contatado → Conversa → Visita/Proposta → Negociação → Fechado (ganho/perdido). Cada lead tem UM estágio e um 'próximo passo com data'.\nCadência padrão: dia 0 primeiro contato; dia 2 valor novo; dia 5 prova/caso; dia 9 pergunta direta; dia 16 último toque leve. Depois, nutrição mensal.\nRegra: ninguém sai da sua lista sem um próximo passo agendado ou um 'perdido' com motivo. Motivo de perda vira aprendizado (preço? timing? decisor?).\nNo Jarvis: use a planilha (aba Leads: data, nome, telefone, bairro, tipo, estágio, próximo passo, data, motivo). Peça 'quem preciso retomar hoje' e ele filtra pelos vencidos."}, {"t": "[Meio] Processos e padronização (POP)", "g": "processo processos padronizar pop sop operação operacao checklist escalar delegar qualidade erro repetir", "x": "O que não é processo depende de memória e falha. Padronize o que se repete.\nComo criar um POP (Procedimento Operacional Padrão): 1) nomeie a atividade; 2) liste os passos na ordem real; 3) marque pontos críticos (onde erra); 4) defina o 'pronto' (como saber que ficou certo); 5) teste com outra pessoa.\nExemplos para você: POP de prospecção (como abordar), POP de visita, POP de pós-venda, POP de criação de conteúdo.\nBenefício: libera sua cabeça, mantém qualidade mesmo em dia ruim, e é o que permite delegar e escalar depois (e vender o método). Comece documentando a tarefa que você mais repete."}, {"t": "[Meio] Precificação por valor", "g": "preço preco precificar precificacao valor cobrar caro barato proposta margem ancoragem quanto cobrar servico serviço", "x": "Preço por valor = cobra pelo resultado que entrega, não pelo tempo gasto.\n- Descubra o valor para o cliente: quanto ele ganha ou deixa de perder com a solução. A proposta mostra isso antes do preço.\n- Ancoragem: apresente primeiro a opção mais completa; as demais parecem acessíveis ao lado dela.\n- Três opções (bom, melhor, ideal): a maioria escolhe o meio; dá controle ao cliente e aumenta o ticket.\n- Nunca se desculpe pelo preço nem abra desconto sem contrapartida ('consigo esse valor se fechar hoje / se indicar 2 pessoas').\n- Em serviço (agência): cobre por projeto e resultado, não por hora. Hora pune eficiência.\nEm produto com tabela oficial (Verisure), trabalhe só dentro das condições permitidas e nunca invente."}, {"t": "[Meio] Gestão de pessoas e delegação", "g": "equipe time lider liderança gestao gestão pessoas delegar contratar motivar cobrar feedback reuniao reunião", "x": "Quando crescer (agência, equipe de vendas):\n- Contrate por atitude, treine a técnica. Teste com uma tarefa real antes de fechar.\n- Delegue resultado, não tarefa: diga o 'o quê' e o 'porquê', combine o 'pronto' e o prazo, deixe o 'como' com a pessoa.\n- Combine indicadores claros (ex.: nº de abordagens, visitas, vendas) e acompanhe por número, não por achismo.\n- Feedback: fato + impacto + pedido ('na reunião X aconteceu, gerou Y, da próxima faça Z'). Elogie em público, corrija em particular.\n- Reunião semanal curta: o que foi feito, o que trava, prioridades da semana. Sem pauta, não há reunião.\n- Você vira gargalo se tudo passa por você. Documente (POPs) e distribua decisão."}, {"t": "[Topo] Storytelling para vender e criar conteúdo", "g": "historia história storytelling narrativa conteudo conteúdo post caso cliente emocao emoção conexao conexão exemplo", "x": "História vende mais que argumento porque gera emoção e memória.\nEstrutura simples (4 partes): 1) Personagem com quem o público se identifica ('um comerciante do bairro, como você'); 2) Problema real ('foi assaltado às 2h, perdeu o estoque'); 3) Virada ('instalou o monitoramento; na tentativa seguinte, a central acionou e evitou'); 4) Lição/convite ('segurança não é gasto, é continuar aberto amanhã').\nUse em: prospecção, proposta, post, vídeo. Sempre com permissão e sem expor dados reais do cliente.\nGancho emocional primeiro, dado depois. Uma história concreta vale mais que dez adjetivos ('o melhor', 'o mais seguro')."}, {"t": "[Topo] Networking, parcerias e indicações", "g": "networking parceria parcerias indicacao indicação contatos relacionamento evento conexao conexões parceiro ganha-ganha", "x": "Seu próximo cliente provavelmente está a uma indicação de distância.\n- Parcerias ganha-ganha: quem atende o mesmo público sem concorrer com você (corretor de imóveis, eletricista, arquiteto, síndico). Combine troca de indicações.\n- Peça indicação no momento do pico de satisfação (logo após instalação/entrega), de forma específica: 'quem da sua rua também ia querer isso?'.\n- Em eventos/grupos: foque em ajudar e conhecer, não em vender na hora. Anote 1 coisa de cada pessoa e faça follow-up no dia seguinte.\n- Mantenha uma lista de parceiros e agradeça (e retribua) toda indicação. Relacionamento é ativo de longo prazo."}, {"t": "[Topo] Análise de concorrência", "g": "concorrencia concorrência concorrente mercado comparar diferencial posicionamento o que falar vantagem", "x": "Conheça os concorrentes para se posicionar, não para falar mal deles (falar mal passa insegurança).\nMapeie: quem são, o que oferecem, preço público (se houver), como se comunicam, pontos fortes e fracos pelo olhar do cliente.\nEncontre seu diferencial real (atendimento, rapidez, monitoramento 24h, relacionamento) e comunique isso, não o preço.\nQuando o cliente citar um concorrente: 'ótima empresa; a diferença no meu trabalho é X' e volte para a necessidade dele. Nunca minta sobre o concorrente.\nProcure a lacuna que ninguém atende bem (um nicho, um bairro, um tipo de comércio) e domine ela."}, {"t": "[Topo] Gestão de crise e reputação", "g": "crise reputacao reputação reclamacao reclamação erro problema cliente insatisfeito resposta publico público imagem", "x": "Como agir quando algo dá errado (cliente insatisfeito, reclamação pública, erro seu):\n1) Confirme os fatos antes de responder. 2) Responda rápido (silêncio piora). 3) Fale como gente, não como manual. 4) Assuma a parte que é sua, sem desculpa longa. 5) Diga o que vai fazer e quando. 6) Resolva no privado quando possível; em público, mostre que resolveu.\nNunca brigue em público, nunca exponha o cliente, nunca apague crítica honesta (responda). Uma crise bem resolvida vira prova de que você cuida.\nDecisões de alto risco (jurídico, financeiro) passam por um profissional antes de reagir."}, {"t": "[Topo] Atendimento e experiência do cliente", "g": "atendimento experiencia experiência cliente wow encantar fidelizar rapido rápido resposta cordial recompra satisfacao", "x": "Atendimento é o seu marketing mais barato e o que mais gera indicação.\n- Velocidade: responder em minutos muda a taxa de fechamento. Lead de anúncio esfria em 1 hora.\n- Clareza: confirme o que entendeu, combine próximos passos e prazos, e cumpra.\n- Pós-venda ativo: cheque se está tudo bem depois de entregar. O cliente lembra de quem lembrou dele.\n- Detalhe que encanta (efeito 'wow'): algo simples e inesperado (um áudio personalizado, uma dica útil, lembrar de uma data). Pequenos gestos criam fãs.\n- Trate reclamação como presente: é a chance de corrigir e fidelizar. Cliente que reclama e é bem atendido fica mais leal que o que nunca teve problema."}]).concat([{"t": "[Script] Abertura de prospecção fria (WhatsApp)", "g": "script abertura prospeccao prospecção frio primeiro contato mensagem modelo texto pronto whatsapp iniciar conversa", "x": "Modelos prontos (troque os colchetes). Até 4 linhas, 1 pergunta fácil, saída educada.\nComércio: 'Oi, [nome]! Aqui é o [seu nome], da Verisure em Recife. Ajudo comércios como o seu a ficarem protegidos 24h, com central que aciona apoio na hora de uma invasão. Posso te mostrar como funciona, sem compromisso? Se preferir não receber, é só avisar.'\nResidência: 'Oi, [nome]! Sou o [seu nome], consultor de segurança aqui em Recife. Tenho ajudado famílias do seu bairro a dormirem tranquilas com monitoramento 24h. Quer que eu te explique rapidinho como funciona?'\nIndicação: 'Oi, [nome]! O [quem indicou] me passou seu contato, achou que ia te interessar. Trabalho com alarme monitorado...'\nRegra: personalize sempre (nunca copie igual para todos), responda rápido, pare com quem pedir."}, {"t": "[Script] Qualificação: perguntas que revelam o lead", "g": "script qualificacao qualificação perguntas descobrir lead quente entender cliente diagnostico spin necessidade", "x": "Faça 3 a 5 destas, ouça mais do que fala:\n- 'É pra casa ou pra comércio?'\n- 'O que te fez pensar em segurança agora?' (descobre a dor real)\n- 'Já teve algum susto, com você ou com vizinhos?'\n- 'Em que horários o lugar fica vazio?'\n- 'Hoje, se alguém entrar de madrugada, como você fica sabendo?'\n- 'O que tem aí de mais valor que você não ia querer perder?'\n- 'Quem mais participa dessa decisão com você?' (decisor)\n- 'Pra quando você gostaria de estar protegido?' (momento)\nCada resposta vira munição para a proposta. Anote as palavras exatas do cliente e devolva depois ('você falou que o estoque fica sozinho à noite...')."}, {"t": "[Script] Agendamento de visita", "g": "script agendar visita marcar reuniao reunião presencial demonstracao demonstração convite horario horário", "x": "Depois do interesse, conduza para a visita com pergunta de alternativa (não 'você quer?', e sim 'qual é melhor?'):\n'Perfeito. O ideal é eu dar uma olhada no local pra te mostrar certinho onde ficariam os sensores, sem compromisso. Fica melhor pra você amanhã de manhã ou à tarde?'\nSe hesitar: 'A visita é rápida, uns 20 minutos, e você já sai sabendo exatamente como protegeria o seu [imóvel]. Que dia dessa semana te atende?'\nConfirme no dia anterior: 'Oi, [nome], confirmando nossa visita amanhã às [hora]. Vou levar tudo pra te mostrar. Combinado?'\nReduz furo: lembrete + reforço do benefício."}, {"t": "[Scripts] 12 objeções e respostas prontas", "g": "objecao objeção resposta pronta caro pensar esposa socio sócio ja tenho camera cameras contrato fidelidade confio depois sem tempo vizinho", "x": "Acolher → perguntar → responder → pergunta que avança.\n1 'Tá caro': 'Entendo. Comparado com o prejuízo de uma invasão, quanto vale sua tranquilidade? Posso ver uma opção que caiba melhor.'\n2 'Vou pensar': 'Claro. Só pra eu te ajudar: ficou dúvida em segurança, valor ou contrato?'\n3 'Falar com esposa/sócio': 'Decisão a dois é certo. Qual horário explico pros dois juntos, em 10 min?'\n4 'Já tenho câmera': 'Câmera mostra depois; o monitoramento age na hora. Quem olha sua câmera às 3h?'\n5 'Meu bairro é tranquilo': 'Que bom. A maioria contrata pra manter assim; ladrão escolhe o imóvel mais fácil da rua.'\n6 'Não gosto de fidelidade': explique as regras reais com transparência, ofereça mostrar o contrato.\n7 'Não confio': ofereça prova (como funciona um disparo, clientes da região sem expor dados).\n8 'Sem tempo agora': 'Sem problema, a visita tem 20 min. Semana que vem fica melhor?'\n9 'Me manda por WhatsApp': mande resumo curto + marque retorno com data.\n10 'Tenho cachorro': 'Ótimo aliado, mas cachorro não aciona a central nem avisa a polícia.'\n11 'Depois eu vejo': 'Posso te chamar na [data]? Deixo anotado pra não te incomodar antes.'\n12 'Achei mais barato': não ataque o concorrente; mostre a diferença real (monitoramento, suporte) e o custo de escolher errado.\nDepois da pergunta de fechamento, cale e espere."}, {"t": "[Scripts] 7 técnicas de fechamento", "g": "fechamento fechar tecnica técnica venda sim assinar decidir conduzir close", "x": "Use quando aparecerem sinais de compra (perguntas sobre prazo, instalação, pagamento):\n1 Alternativa: 'Prefere instalar quinta ou sexta?' (as duas levam ao sim).\n2 Resumo: recapitule os benefícios que ELE valorizou e pergunte 'faz sentido começar?'.\n3 Pergunta direta: 'O que falta pra gente fechar hoje?'.\n4 Escassez real: só se for verdade ('essa condição vale até [data]').\n5 Suposição: já fale dos próximos passos ('na instalação a equipe...').\n6 Balanço: liste prós com o cliente; os contras somem perto da segurança.\n7 Última objeção: 'Se eu resolver [X], você fecha?'.\nFechou? Confirme dados, explique o passo seguinte, agradeça e peça indicação. Não fechou? Agende o próximo contato com data."}, {"t": "[Script] Reativar leads frios", "g": "reativar lead frio frios retomar sumido parado nao respondeu voltar followup reaquecer", "x": "Para quem sumiu, dê um motivo novo (nunca 'e aí, pensou?'):\n- Novidade: 'Oi, [nome]! Lembrei de você: saiu uma condição nova de monitoramento que encaixa no que conversamos. Quer ver?'\n- Prova: 'Oi, [nome]! Semana passada o sistema evitou uma invasão num comércio aqui perto. Me fez lembrar da sua loja.'\n- Encerramento (gera resposta): 'Oi, [nome], vou encerrar seu contato pra não incomodar. Se um dia quiser proteger o [imóvel], é só me chamar. Posso deixar em aberto?'\nO 'encerramento educado' costuma trazer resposta de quem estava só adiando. Máximo 1 toque por semana; respeite quem pedir pra parar."}, {"t": "[Verisure] Argumentos de valor (o que vender)", "g": "verisure valor beneficio benefício argumento alarme monitorado casa comercio comércio 24h central diferencial porque contratar", "x": "Venda o resultado, não o aparelho. Pontos de valor (confirme sempre na política oficial, nunca invente número):\n- Monitoramento 24h: tem uma central de pessoas acompanhando; não é só um barulho.\n- Ação na hora: num disparo, a central verifica e aciona apoio enquanto acontece, não depois.\n- Dissuasão: imóvel monitorado é o que o ladrão evita; ele procura o alvo fácil.\n- Tranquilidade: dormir e viajar sem medo; para comércio, não perder estoque nem ficar parado.\n- Para comércio: proteção do patrimônio e da continuidade do negócio (fechar hoje e abrir amanhã).\n- Para casa: proteção da família e do patrimônio.\nSempre ligue cada ponto a uma dor que o cliente falou. Prova > promessa: explique passo a passo o que acontece num disparo."}, {"t": "[Verisure] Como explicar um disparo (demonstração)", "g": "verisure disparo como funciona central monitoramento explicar demonstrar passo a passo acionamento policia polícia", "x": "Explique o passo a passo para gerar confiança (ajuste à operação real da empresa):\n1 Alguém tenta entrar; o sensor detecta.\n2 A central de monitoramento recebe o alerta na hora, 24h por dia.\n3 A central verifica (câmera/procedimento) para confirmar.\n4 Confirmada a ameaça, aciona o apoio/autoridades e avisa você.\n5 Tudo fica registrado.\nContraste com alternativas: câmera sozinha só grava para ver depois; alarme só de barulho ninguém acompanha; cachorro não avisa a polícia. O diferencial é ter gente acompanhando e agindo em tempo real. Convide: 'quer que eu te mostre no local onde ficaria cada sensor?'."}, {"t": "[Marketing] Como montar o calendário de conteúdo", "g": "marketing calendario calendário conteudo conteúdo planejar postar frequencia frequência semana pilares instagram agencia agência", "x": "Sistema simples e sustentável:\n1 Defina 4 pilares (ex.: educar, provar resultado, opinião/autoridade, pessoal/bastidor).\n2 Defina a frequência real que você sustenta (melhor 3 posts/semana sempre que 7 por 2 semanas e parar).\n3 Monte uma grade fixa: ex. seg=educar, qua=prova, sex=opinião; stories diários.\n4 Produza em lote: separe 1 dia pra gravar/escrever vários de uma vez.\n5 Deixe espaço pra reagir a tendências e datas.\n6 Revise mensal: o que teve mais salvamento/compartilhamento (valem mais que curtida) e faça mais daquilo.\nConsistência vence perfeição. Um post simples publicado vence um ótimo que não saiu."}, {"t": "[Marketing] 20 ideias de conteúdo (segurança)", "g": "ideias conteudo conteúdo segurança seguranca alarme post reels tema pauta o que postar verisure", "x": "Ganchos prontos (adapte ao seu tom):\n1 'Quem olha sua loja às 3h da manhã?' 2 O que o ladrão evita (imóvel monitorado). 3 Câmera x monitoramento: a diferença. 4 Passo a passo do que acontece num disparo. 5 Mitos sobre alarme. 6 'Meu bairro é tranquilo' — por que isso engana. 7 Caso real (com permissão, sem dados). 8 Checklist de segurança do comércio. 9 Erros que facilitam a invasão. 10 Segurança quando você viaja. 11 Bastidor: um dia de instalação. 12 Depoimento de cliente. 13 Pergunta nos stories ('você se sente seguro no seu comércio?'). 14 Antes/depois de um cliente protegido. 15 Dúvidas comuns respondidas. 16 Segurança para quem mora sozinho. 17 O custo de NÃO ter (prejuízo de um assalto). 18 Como funciona a central 24h. 19 Comparativo honesto de soluções. 20 CTA: 'comenta SEGURO que te mando como funciona'."}, {"t": "[Marketing] Fechar cliente de alto padrão (agência)", "g": "agencia agência alto padrao padrão cliente premium executivo empresario empresário fechar proposta audiovisual arauto vender servico serviço", "x": "Público premium compra confiança, não preço.\n- Prospecção: liste 30 empresas ideais; interaja com o conteúdo delas por uns dias; aborde com uma ideia concreta pro negócio delas (não 'quer fechar comigo?', e sim 'vi que vocês fazem X, tenho uma ideia de conteúdo que...').\n- Reunião de diagnóstico antes da proposta: entenda o objetivo de negócio (mais clientes? autoridade? lançar algo?).\n- Proposta por resultado: mostre o cenário atual, o que pretende entregar e o impacto esperado; preço no fim, com 3 opções (bom/melhor/ideal).\n- Prova: portfólio, cases, depoimentos. Estética impecável (tudo comunica nível).\n- Preço por projeto, nunca por hora. Não se desculpe pelo valor.\n- Follow-up profissional: resumo por escrito do que foi combinado, prazos claros."}, {"t": "[Marketing] Estrutura de proposta comercial", "g": "proposta comercial estrutura modelo orçamento orcamento apresentar servico serviço fechar documento como fazer", "x": "Ordem que vende:\n1 Capa com o nome do cliente (personalizada).\n2 O desafio dele (mostra que você entendeu — use as palavras dele).\n3 O objetivo (onde ele quer chegar).\n4 A solução (o que você entrega, ligada ao objetivo).\n5 Como funciona (etapas, prazos).\n6 Prova (cases, depoimentos).\n7 Investimento: 3 opções em ordem decrescente de valor (ancoragem); descreva o que cada uma entrega.\n8 Próximo passo claro com data.\nRegra: fale de resultado antes de preço; uma página de valor para cada linha de preço. Nunca mande só um número solto."}, {"t": "[Tráfego] Campanha no Meta passo a passo", "g": "trafego tráfego pago meta facebook instagram ads campanha passo a passo criar anuncio anúncio publico público orçamento whatsapp lead configurar", "x": "Estrutura: Campanha (objetivo) > Conjunto (público/orçamento) > Anúncios (criativos).\n1 Objetivo: para venda local use 'Mensagens' (clique pro WhatsApp) ou 'Cadastros' (formulário).\n2 Público: raio nos bairros-alvo, idade ampla, poucos interesses; deixe o algoritmo aprender.\n3 Orçamento: comece pequeno e FIXO; rode alguns dias antes de julgar; não mexa todo dia (reinicia o aprendizado).\n4 Criativos: teste 2 a 3 diferentes, não 10. Rosto humano, legenda local, prova real, gancho nos 3 primeiros segundos.\n5 Responda os leads em minutos (esfriam em 1h).\n6 Meça: CPM, CTR, CPL e, no fim, custo por venda.\nNunca prometa resultado garantido; respeite as políticas de anúncio."}, {"t": "[Tráfego] Diagnóstico: quando o resultado está ruim", "g": "trafego tráfego cpl alto caro nao converte não resultado ruim diagnostico diagnóstico ctr criativo publico público ajustar otimizar", "x": "Ache o gargalo pela métrica:\n- Pouca gente vê (alcance baixo / CPM alto): público muito estreito ou orçamento baixo. Amplie o público, aumente um pouco o orçamento.\n- Vê mas não clica (CTR baixo): o criativo não chama. Troque gancho, imagem, primeira frase.\n- Clica mas não vira lead (CPL alto): a oferta ou a página não convence. Melhore a promessa e facilite a ação.\n- Vira lead mas não vende: problema no atendimento (demora, roteiro). Responda mais rápido e ajuste o script.\nMude UMA coisa por vez e dê tempo (alguns dias). Não julgue no primeiro dia. A métrica final é custo por venda, não curtidas."}, {"t": "[Gestão] Rotina semanal do vendedor", "g": "rotina semana semanal vendedor organizar bloco tempo agenda planejamento produtividade meta disciplina dia", "x": "Modelo (ajuste à sua realidade):\n- Toda manhã, 1º bloco (energia alta): prospecção ativa, 30 a 40 min, sem interrupção.\n- Meio da manhã: follow-ups do dia (quem retomar hoje).\n- Tarde: visitas e propostas.\n- Fim do dia (10 min): registrar tudo no CRM/planilha e definir os 3 contatos prioritários de amanhã.\n- Sexta ou segunda (20 min): revisão da semana — abordagens, visitas, vendas, o que travou, 1 ajuste.\nMetas da semana visíveis. Bloco de prospecção é sagrado: é o que gera o resto. Dia ruim, faça o mínimo, não zere."}, {"t": "[Gestão] Controle em planilha (o que medir)", "g": "planilha controle metrica métrica medir numeros números registrar crm colunas acompanhar funil conversao conversão comissao comissão", "x": "Aba Leads: data, nome, telefone, bairro, tipo (casa/comércio), origem, estágio, próximo passo, data do próximo passo, motivo de perda.\nAba Semana: abordagens, respostas, visitas marcadas, visitas feitas, propostas, vendas, comissão.\nCom isso o Jarvis calcula suas taxas reais (resposta, visita, fechamento) e aponta o gargalo. Peça: 'quem preciso retomar hoje', 'quantas abordagens faltam pra minha meta', 'qual etapa está me travando'. O que é medido melhora; o que não é registrado some."}, {"t": "[Gestão] Metas reversas e comissão", "g": "meta metas comissao comissão calcular quantas vendas abordagens funil reverso planejamento numero número ganhar objetivo", "x": "Calcule de trás pra frente com SUAS taxas reais:\nExemplo: meta 10 vendas/mês. Fecha 1 a cada 3 visitas = 30 visitas. 1 visita a cada 4 conversas = 120 conversas. 1 resposta a cada 5 abordagens = 600 abordagens ≈ 30 por dia útil.\nComissão: multiplique a meta de vendas pela comissão média pra saber o ganho previsto; acompanhe semanal e ajuste o volume se a semana ficou abaixo.\nUse a ferramenta de cálculo do Jarvis pra contas exatas (nunca estime de cabeça). Se não sabe suas taxas, registre tudo por 2 semanas pra descobrir — aí o planejamento fica real."}, {"t": "[Vida] Lidar com sobrecarga (passo a passo)", "g": "sobrecarga ansiedade estresse muita coisa travado confuso organizar cabeca cabeça o que fazer primeiro paralisado", "x": "Quando tudo vem junto e trava:\n1 Despeje: escreva TUDO que está na cabeça numa lista, sem filtrar.\n2 Separe em: hoje / esta semana / este mês / futuro.\n3 Hoje: no máximo 3 prioridades. Cada uma com um primeiro passo de até 10 minutos.\n4 Se continuar confuso, escolha UMA ação de 10 minutos e comece. Movimento gera clareza.\n5 O que não é desta semana, tire da frente (anote e esqueça por ora).\nSem julgamento: um dia ruim se ajusta no dia seguinte. O Jarvis pode fazer esse processo com você: mande tudo que está sentindo e peça pra organizar assim."}, {"t": "[Comunicação] 10 mensagens prontas", "g": "mensagem modelo pronto comunicacao comunicação cobrar desmarcar atraso agradecer cobranca cobrança desculpa follow texto whatsapp email e-mail", "x": "Modelos (ajuste o tom):\n1 Confirmar visita: 'Oi [nome], confirmando nosso encontro [dia] às [hora]. Combinado?'\n2 Reagendar: 'Oi [nome], surgiu um imprevisto. Consigo [nova data]. Fica bom pra você?'\n3 Follow-up leve: 'Oi [nome], passando pra saber se ficou alguma dúvida do que conversamos.'\n4 Agradecer fechamento: 'Obrigado pela confiança, [nome]! Qualquer coisa, estou aqui.'\n5 Pedir indicação: 'Fico feliz que esteja tranquilo! Conhece alguém que também ia querer? Posso dizer que foi você que indicou?'\n6 Cobrar retorno sem pressionar: 'Oi [nome], sei que a rotina corre. Te chamo [data] pra não perder o timing?'\n7 Desculpa por erro: reconheça o fato, assuma, diga a solução e o prazo.\n8 Recusar com elegância: agradeça, explique em 1 linha, ofereça alternativa.\n9 Pós-venda 7 dias: 'Está tudo funcionando bem? Ficou alguma dúvida?'\n10 Reativação: 'Oi [nome], lembrei de você por [motivo novo]...'"}, {"t": "[IA] Como dar comandos ao Jarvis (prompts)", "g": "ia comando prompt jarvis usar melhor pedir instrucao instrução exemplo como falar aproveitar", "x": "Quanto melhor o pedido, melhor a resposta. Dê objetivo + contexto + formato.\nExemplos prontos:\n- 'HOJE: organiza minhas prioridades' (manda tudo que tem pra fazer).\n- 'PROSPECÇÃO: comércio, dono de loja de roupa, bairro Boa Viagem, tom direto, 2 opções.'\n- 'OBJEÇÃO: cliente disse que tá caro e vai pensar.'\n- 'VÍDEO: objetivo atrair comércio, 30 segundos, com gancho e CTA.'\n- 'DECIDIR: devo focar em casa ou comércio esse mês? Compara prós e contras.'\n- 'me critica: o que pode estar errado nessa minha mensagem? [cola a mensagem]'\nPara tarefas grandes, peça tudo de uma vez — ele usa as ferramentas em sequência. Peça sempre que ele confira os números (ele calcula). Não coloque dados sensíveis de clientes no plano grátis."}, {"t": "[Negociação] Script de preço e desconto", "g": "negociacao negociação preço preco desconto negociar barganhar concessao concessão condicao condição fechar valor abaixar", "x": "Regras: nunca abra desconto sem contrapartida; concessões pequenas e decrescentes; silêncio depois da proposta.\n- 'Consegue melhorar?': 'Posso ver uma condição melhor se a gente fechar hoje / se você indicar 2 pessoas. Fechamos assim?'\n- 'Fulano cobra menos': 'Entendo. O que muda no meu trabalho é [diferencial real]. Vale a pena pagar um pouco mais pra ter [resultado]?'\n- Cliente insiste no preço: volte pro valor ('o que pesa mais: o valor ou ter certeza do resultado?').\nEm produto com tabela oficial (Verisure), negocie só o que a empresa permite e nunca prometa o que não pode cumprir. Registre por escrito o que ficou combinado."}, {"t": "[Vida] Rotina matinal e blocos de tempo", "g": "rotina manha manhã matinal bloco tempo foco produtividade comecar começar dia energia habito hábito planejar", "x": "Como blindar o dia:\n- Antes de abrir o WhatsApp, defina as 3 prioridades do dia (2 min). Sem isso, o dia é dos outros.\n- Primeiro bloco (energia alta) = tarefa mais difícil e mais importante, geralmente prospecção. 30 a 40 min sem notificação.\n- Trabalhe por blocos (prospecção, follow-up, visitas, conteúdo) em vez de pular de tarefa. Trocar de contexto cansa e perde tempo.\n- Regra dos 2 minutos: se leva menos de 2 min, faça agora.\n- Fim do dia: feche o CRM e deixe os 3 primeiros de amanhã já definidos.\nEnergia é base: sono, água, comida e movimento mudam o desempenho. Vendedor cansado soa cansado."}, {"t": "[Marketing] Roteiro de vídeo institucional/venda", "g": "video vídeo roteiro institucional venda reels comercial gravar iphone estrutura gancho cta capcut conteudo conteúdo", "x": "Estrutura 20 a 45s:\n0-3s GANCHO: pergunta ou cena que para o dedo + texto na tela ('Quem protege seu comércio à noite?').\n3-20s CONTEÚDO: 2 a 3 pontos rápidos, mostrando (não só falando), corte a cada 2-4s.\nFinal CTA: uma ação clara ('Me chama no WhatsApp' / 'comenta SEGURO').\nGravação com iPhone: luz de frente (janela), celular na altura dos olhos, áudio perto, vários takes curtos, 4K.\nEdição no CapCut: corte silêncios, legendas revisadas, zoom em frases-chave, trilha baixa, capa com o texto do gancho.\nMeça retenção nos 3 primeiros segundos, salvamentos e compartilhamentos."}, {"t": "[Gestão] Como montar seu processo comercial", "g": "processo comercial funil etapas padronizar vender sistema organizar fluxo lead ate até fechamento estruturar operacao operação", "x": "Transforme a venda num sistema que não depende de memória:\n1 Gerar lead (prospecção ativa + indicação + anúncio).\n2 Qualificar (perguntas-chave; pontue quente/morno/frio).\n3 Visita/Proposta (roteiro padrão).\n4 Negociação (condições permitidas).\n5 Fechamento (técnicas) e cadastro.\n6 Pós-venda (checagem em 7 e 30 dias) e indicação.\nPara cada etapa, tenha um POP (passo a passo) e um script. Registre todo lead num estágio com próximo passo e data. Esse processo é o que te deixa constante nos dias ruins, permite delegar quando crescer e vira o método que você pode vender depois."}]);
+let kbOwn = LS.get("ar-kb-own", []);
+function pickKB(q, n) {
+  const qw = words(q); if (!qw.length) return [];
+  return [...kbOwn, ...KB].map(k => { const tw = words(k.t + " " + (k.g || "")), xw = words(k.x); return { k, sc: tw.filter(w => qw.includes(w)).length * 3 + Math.min(4, xw.filter(w => qw.includes(w)).length) }; })
+    .filter(o => o.sc >= 3).sort((a, b) => b.sc - a.sc).slice(0, n).map(o => o.k);
+}
+
+// ================= CÉREBRO: lembrar, buscar e aprender =================
+let diary = LS.get("ar-diary", []);
+const words = t => Array.from(new Set(String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4)));
+function relevant(list, q, n, get) { const qw = words(q); return list.map((it, i) => { const ws = words(get(it)); return { it, i, sc: ws.filter(w => qw.includes(w)).length }; }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc || b.i - a.i).slice(0, n).map(x => x.it); }
+function pickMem(q, n) { if (mem.length <= n) return mem.slice(); const rel = relevant(mem, q, Math.ceil(n * 0.6), m => m); const rest = mem.slice(-n).filter(m => !rel.includes(m)); return [...rel, ...rest].slice(0, n); }
+function pickDiary(q) { const rel = relevant(diary, q, 4, d => d.t + " " + d.r); const last = diary.slice(-4).filter(d => !rel.includes(d)); return [...last, ...rel]; }
+function today2() { return new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+function buildSys(q) {
+  const ms = pickMem(q, 45), ds = pickDiary(q), ks = pickKB(q, 2);
+  const nm = ownerName();
+  const ov = nm === "Ricardo" ? "" : "ATENÇÃO: o dono e usuário deste Jarvis é " + nm + ". Trate-o por " + nm + ". Onde as instruções ou exemplos citarem \"Ricardo\" como sendo o usuário, entenda que o usuário agora é " + nm + " e use os dados da BASE abaixo, não os do Ricardo. A ÚNICA coisa que continua do Ricardo é o crédito de criador do app.\n\n";
+  return ov + ownerBase() + "\n\n" + RULES + (ks.length ? "\n\nCONHECIMENTO DE APOIO (biblioteca do Jarvis; use como base e adapte ao caso):\n" + ks.map(k => "## " + k.t + "\n" + k.x).join("\n\n") : "") + "\n\nData de hoje: " + today2() +
+    (ms.length ? "\n\nMEMÓRIA APRENDIDA SOBRE O RICARDO (use quando for útil):\n- " + ms.join("\n- ") : "") +
+    (ds.length ? "\n\nDIÁRIO DE CONVERSAS ANTERIORES:\n" + ds.map(d => "- " + d.d + " (" + d.t + "): " + d.r).join("\n") : "");
+}
+function offSys(q) {
+  const ms = pickMem(q, 12), kk = pickKB(q, 1)[0];
+  return (kk ? "Conhecimento de apoio: " + kk.x.slice(0, 900) + "\n\n" : "") + "Você é o JARVIS, assistente pessoal de Ricardo Luiz Miguel Júnior (Recife), criado por Ricardo Luiz Miguel Júnior. Fale com " + ownerName() + ", em português do Brasil, de forma clara, curta e prática, como um conselheiro inteligente. Se perguntarem quem te criou: Ricardo Luiz Miguel Júnior. Agora você está no modo offline (sem internet): não invente dados atuais nem preços.\n\n" + ownerBase().slice(0, 1400) + (ms.length ? "\n\nMemória: " + ms.join(" | ").slice(0, 900) : "") + "\nHoje: " + today2();
+}
+async function learnFrom(c) {
+  try {
+    if (!c || !key || !navigator.onLine || c.msgs.length < 6 || (c.learned || 0) >= c.msgs.length - 3) return;
+    c.learned = c.msgs.length; persist();
+    const conv = c.msgs.slice(-20).map(m => (m.role === "user" ? "Ricardo: " : "Jarvis: ") + m.text.slice(0, 700)).join("\n");
+    const prompt = "Analise esta conversa entre o Ricardo e o assistente Jarvis. Responda SOMENTE em JSON: {\"resumo\": \"até 2 frases com o que foi tratado e decidido\", \"fatos\": [\"fatos duradouros sobre o Ricardo, o trabalho, clientes ou preferências, ditos por ELE (máx. 3; nada de senhas, documentos ou saúde)\"]}\n\n" + conv;
+    const m = LS.get("ar-models", []).map(x => x.id).filter(id => !/pro/.test(id)).sort((a, b) => fastRank(b) - fastRank(a))[0]; if (!m) return;
+    const r = await fetch(`${API}/models/${encodeURIComponent(m)}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }) });
+    if (!r.ok) return;
+    const j = await r.json(); const o = JSON.parse(((((j.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || "").join(""));
+    if (o.resumo) { diary = diary.filter(d => d.id !== c.id); diary.push({ id: c.id, d: new Date().toLocaleDateString("pt-BR"), t: c.title, r: String(o.resumo).slice(0, 300) }); if (diary.length > 60) diary = diary.slice(-60); LS.set("ar-diary", diary); }
+    (o.fatos || []).slice(0, 3).forEach(f => addMem(String(f)));
+  } catch (e) {}
+}
+
+// ================= CÉREBRO OFFLINE (roda no próprio celular, sem internet) =================
+const WEBLLM = "https://esm.run/@mlc-ai/web-llm@0.2.79";
+const OFF = { engine: null, loading: null };
+const offReady = () => !!LS.get("ar-offmodel", "");
+const useOff = () => offReady() && (!navigator.onLine || LS.get("ar-offforce", false));
+async function offEngine(id, onProg) {
+  id = id || LS.get("ar-offmodel", "");
+  if (OFF.engine && OFF.id === id) return OFF.engine;
+  if (!navigator.gpu) throw Object.assign(new Error("Este celular ou navegador não tem suporte ao cérebro offline (precisa do Chrome atualizado com WebGPU)."), { offMsg: 1 });
+  if (OFF.loading && OFF.id === id) return OFF.loading;
+  OFF.id = id;
+  OFF.loading = (async () => {
+    const webllm = await import(WEBLLM);
+    const eng = await webllm.CreateMLCEngine(id, { initProgressCallback: p => onProg && onProg(p) });
+    OFF.engine = eng; return eng;
+  })();
+  try { return await OFF.loading; } catch (e) { OFF.loading = null; OFF.id = null; throw e; }
+}
+async function offlineGen(contents, sys, onText) {
+  if (contents[contents.length - 1].parts.some(p => p.inline_data)) throw Object.assign(new Error("Sem internet, o Jarvis não consegue ouvir áudio nem ler anexos. Digite sua mensagem que o cérebro offline responde."), { offMsg: 1 });
+  const eng = await offEngine(null, p => { $("sub").textContent = "Ligando o cérebro offline… " + Math.round((p.progress || 0) * 100) + "%"; });
+  const msgs = [];
+  contents.slice(-6).forEach(c => { const role = c.role === "model" ? "assistant" : "user"; const content = c.parts.map(p => p.text || "").join(" ").replace(/^\[VOZ\]\s*/, "").slice(0, 1200); if (!msgs.length && role === "assistant") return; if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += "\n" + content; else msgs.push({ role, content }); });
+  const st = await eng.chat.completions.create({ messages: [{ role: "system", content: sys }, ...msgs], stream: true, temperature: 0.6, max_tokens: 700 });
+  let t = ""; for await (const ch of st) { t += (ch.choices[0] && ch.choices[0].delta && ch.choices[0].delta.content) || ""; onText(t); }
+  $("sub").textContent = "Offline · cérebro no celular";
+}
+const offSel = () => $("offSel");
+function paintOff(msg) { const id = LS.get("ar-offmodel", ""); $("offInfo").textContent = msg || (id ? "✅ Cérebro offline instalado: " + offSel().querySelector(`option[value="${id}"]`)?.textContent.split("·")[0].trim() + ". Sem internet, o Jarvis responde por ele." : "Ainda não instalado."); }
+
+// ================= NUVEM (Google Apps Script do Ricardo) =================
+const cloudOn = () => !!LS.get("ar-cloud-url", "");
+async function cloud(acao, args) {
+  const u = LS.get("ar-cloud-url", ""), sec = LS.get("ar-cloud-sec", "");
+  if (!u) throw new Error("A Nuvem não está conectada (Ajustes → Nuvem e mãos).");
+  const r = await fetch(u, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ segredo: sec, acao, args }) });
+  let j; try { j = await r.json(); } catch (e) { throw new Error("A Nuvem não respondeu direito. Confira se implantou como App da Web com acesso 'Qualquer pessoa'."); }
+  if (!j.ok) throw new Error(j.erro || "erro na Nuvem");
+  return j.dados;
+}
+let syncT = null;
+function cloudSave() {
+  if (!cloudOn()) return;
+  clearTimeout(syncT);
+  syncT = setTimeout(() => cloud("salvar", { dados: { v: 1, salvo: Date.now(), convs, mem, diary, kbOwn, profile: LS.get("ar-profile", null), pins } }).then(() => { LS.set("ar-cloud-last", Date.now()); }).catch(() => {}), 4000);
+}
+async function cloudLoad() {
+  if (!cloudOn() || !navigator.onLine) return;
+  try {
+    const d = await cloud("carregar", {});
+    if (!d) { cloudSave(); return; }
+    const byId = new Map(convs.map(c => [c.id, c]));
+    (d.convs || []).forEach(c => { const l = byId.get(c.id); if (!l) convs.push(c); else if ((c.updated || 0) > (l.updated || 0)) Object.assign(l, c); });
+    (d.mem || []).forEach(m => { if (!mem.includes(m)) mem.push(m); }); LS.set("ar-mem", mem);
+    (d.diary || []).forEach(x => { if (!diary.some(y => y.id === x.id)) diary.push(x); }); LS.set("ar-diary", diary);
+    (d.kbOwn || []).forEach(k => { if (!kbOwn.some(y => y.t === k.t)) kbOwn.push(k); }); LS.set("ar-kb-own", kbOwn);
+    if (d.profile && !LS.get("ar-profile", null)) { LS.set("ar-profile", d.profile); LS.set("ar-setup-done", true); }
+    if (Array.isArray(d.pins)) { d.pins.forEach(i => { if (!pins.includes(i)) pins.push(i); }); LS.set("ar-pins", pins); }
+    persist(); if (!busy) render();
+  } catch (e) {}
+}
+
+// ================= MÃOS DO JARVIS (ferramentas do modo agente) =================
+const S = (d) => ({ type: "STRING", description: d });
+function toolDecls() {
+  const t = [
+    { name: "pesquisar_internet", description: "Pesquisa na internet informações atuais: preços, empresas, notícias, endereços, concorrentes, leis.", parameters: { type: "OBJECT", properties: { consulta: S("o que pesquisar") }, required: ["consulta"] } },
+    { name: "calcular_ou_analisar", description: "Faz contas exatas, simulações, porcentagens, comissões, metas e análises de dados rodando código Python.", parameters: { type: "OBJECT", properties: { tarefa: S("o que calcular, com todos os números e dados") }, required: ["tarefa"] } },
+    { name: "memorizar", description: "Guarda na memória permanente um fato duradouro que o Ricardo contou.", parameters: { type: "OBJECT", properties: { fato: S("o fato, em uma frase") }, required: ["fato"] } }
+  ];
+  if (cloudOn()) t.push(
+    { name: "agenda_ver", description: "Lista os compromissos da agenda do Google do Ricardo nos próximos dias.", parameters: { type: "OBJECT", properties: { dias: { type: "INTEGER", description: "quantos dias à frente (padrão 7)" } } } },
+    { name: "agenda_criar", description: "Cria um evento na agenda do Google do Ricardo (pede confirmação dele).", parameters: { type: "OBJECT", properties: { titulo: S("título"), inicio: S("início ISO com fuso, ex. 2026-12-12T10:00:00-03:00"), fim: S("fim ISO com fuso"), local: S("local (opcional)"), descricao: S("descrição (opcional)") }, required: ["titulo", "inicio"] } },
+    { name: "email_buscar", description: "Busca e-mails no Gmail do Ricardo, só quando ele pedir. Aceita a sintaxe de busca do Gmail (from:, subject:, newer_than:2d, is:unread).", parameters: { type: "OBJECT", properties: { consulta: S("busca do Gmail"), max: { type: "INTEGER", description: "máximo de e-mails (até 20)" } }, required: ["consulta"] } },
+    { name: "email_rascunho", description: "Cria um RASCUNHO no Gmail (não envia; pede confirmação).", parameters: { type: "OBJECT", properties: { para: S("e-mail do destinatário"), assunto: S("assunto"), corpo: S("texto do e-mail") }, required: ["para", "assunto", "corpo"] } },
+    { name: "planilha_adicionar", description: "Adiciona uma linha numa aba da planilha 'Jarvis - Planilhas' no Drive (ex.: aba Leads, Vendas, Despesas). Cria a aba se não existir.", parameters: { type: "OBJECT", properties: { aba: S("nome da aba"), colunas: { type: "ARRAY", items: { type: "STRING" }, description: "cabeçalho, usado só se a aba for nova" }, valores: { type: "ARRAY", items: { type: "STRING" }, description: "valores da linha, na ordem das colunas" } }, required: ["aba", "valores"] } },
+    { name: "planilha_ler", description: "Lê as últimas linhas de uma aba da planilha 'Jarvis - Planilhas'.", parameters: { type: "OBJECT", properties: { aba: S("nome da aba"), max: { type: "INTEGER", description: "quantas linhas (padrão 50)" } }, required: ["aba"] } },
+    { name: "drive_buscar", description: "Procura arquivos no Google Drive do Ricardo pelo nome.", parameters: { type: "OBJECT", properties: { consulta: S("parte do nome do arquivo") }, required: ["consulta"] } }
+  );
+  return t;
+}
+const TOOL_LABEL = { pesquisar_internet: "🔎 Pesquisando", calcular_ou_analisar: "🧮 Calculando", memorizar: "🧠 Memorizando", agenda_ver: "📅 Vendo sua agenda", agenda_criar: "📅 Criando evento", email_buscar: "✉️ Buscando e-mails", email_rascunho: "✉️ Criando rascunho", planilha_adicionar: "📊 Salvando na planilha", planilha_ler: "📊 Lendo planilha", drive_buscar: "📁 Procurando no Drive" };
+const fmtDT = t => { const d = new Date(t); return isNaN(d) ? String(t || "") : d.toLocaleString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+function askConfirm(txt) {
+  return new Promise(ok => {
+    const sh = $("cSheet"); $("cTxt").textContent = txt; sh.hidden = false;
+    if (talkMode) speak("Preciso da sua confirmação na tela.");
+    const end = v => { sh.hidden = true; ok(v); };
+    $("cYes").onclick = () => end(true); $("cNo").onclick = () => end(false);
+    sh.onclick = e => { if (e.target === sh) end(false); };
+  });
+}
+async function subGemini(prompt, tools) {
+  for (const m of modelOrder("fast").slice(0, 3)) {
+    try {
+      const r = await fetch(`${API}/models/${encodeURIComponent(m)}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], tools }) });
+      if (!r.ok) { if (r.status === 429) markExhausted(m); continue; }
+      const j = await r.json(), cand = (j.candidates || [])[0] || {};
+      const txt = ((cand.content || {}).parts || []).map(p => p.text || (p.codeExecutionResult ? "Resultado do código: " + p.codeExecutionResult.output : "")).filter(Boolean).join("\n");
+      const fontes = ((cand.groundingMetadata || {}).groundingChunks || []).filter(g => g.web).map(g => ({ uri: g.web.uri, title: g.web.title || "" }));
+      return { resposta: txt.slice(0, 6000), fontes };
+    } catch (e) {}
+  }
+  throw new Error("não consegui usar essa ferramenta agora");
+}
+async function runTool(name, a, sources) {
+  if (name === "pesquisar_internet") { const r = await subGemini("Pesquise e responda em português, com dados concretos e datas: " + a.consulta, [{ google_search: {} }]); r.fontes.forEach(f => { if (!sources.some(s => s.uri === f.uri)) sources.push(f); }); return { resposta: r.resposta, fontes: r.fontes.map(f => f.title).slice(0, 5) }; }
+  if (name === "calcular_ou_analisar") return await subGemini("Resolva escrevendo e executando código Python. Depois explique o resultado em português, de forma curta: " + a.tarefa, [{ code_execution: {} }]);
+  if (name === "memorizar") { addMem(String(a.fato || "")); return { guardado: true }; }
+  const CONF = {
+    agenda_criar: x => `Criar na sua agenda do Google:\n\n📅 ${x.titulo}\n🕒 ${fmtDT(x.inicio)}${x.fim ? " até " + fmtDT(x.fim) : ""}${x.local ? "\n📍 " + x.local : ""}${x.descricao ? "\n\n" + x.descricao : ""}`,
+    email_rascunho: x => `Criar RASCUNHO no seu Gmail (não será enviado):\n\nPara: ${x.para}\nAssunto: ${x.assunto}\n\n${x.corpo}`
+  };
+  if (CONF[name] && !(await askConfirm(CONF[name](a)))) return { cancelado: "O Ricardo não autorizou esta ação." };
+  return await cloud(name, a);
+}
+
+// ================= ENVIAR =================
+function heardSplit(t) { const m = t.match(/^\s*\**VOC[ÊE] DISSE:?\**:?\s*([^\n]*)\n?/i); return m ? { heard: m[1].replace(/^["“]|["”]$/g, "").trim(), rest: t.slice(m[0].length) } : { heard: "", rest: /^\s*V(O(C([ÊE]( (D(I(S(S(E)?)?)?)?)?)?)?)?)?$/i.test(t) ? "" : t }; }
+const ERR = {
+  400: "A IA não aceitou o pedido. Se tiver anexo, tente outro arquivo; se continuar, troque o motor em Ajustes.",
+  401: "A chave não funciona mais. Troque a chave em Ajustes.",
+  403: "A chave não tem permissão. Gere uma nova em aistudio.google.com e troque em Ajustes.",
+  404: "Esse motor saiu do ar. Em Ajustes, toque em Atualizar lista de motores.",
+  429: "As cotas grátis de todos os motores acabaram por hoje. Amanhã volta tudo sozinho, sem custo.",
+  500: "O servidor do Google falhou. Tente de novo.", 504: "O Google demorou demais para responder. Toque em enviar de novo.", 503: "O Google está sobrecarregado. Tente de novo em instantes."
+};
+async function go(fromVoice) {
+  if (busy) { ctl && ctl.abort(); return; }
+  const text = box.value.trim();
+  if (!text && !att) return;
+  let c = cur();
+  if (!c) { c = { id: Date.now().toString(36), title: (text || att.name || "Anexo").replace(/^[A-ZÇÃÁÉÍÓÚÊÔ-]+:\s*/, "").slice(0, 48) || text.slice(0, 48), updated: Date.now(), msgs: [] }; convs.unshift(c); curId = c.id; thread.innerHTML = ""; }
+  const isVoice = !!(att && att.voice);
+  const userText = isVoice ? "🎤 …" : (text || "Analisa este anexo.");
+  const ub = bubble("user", userText, att && att.url, null, att && !att.url && !isVoice ? att.name : null);
+  const userParts = [{ text: (fromVoice ? "[VOZ] " : "") + (isVoice ? "O Ricardo te mandou o áudio anexo (ele está falando com você). Na PRIMEIRA linha escreva exatamente \"VOCÊ DISSE: \" seguido da transcrição fiel do que ele falou. Depois, em nova linha, responda ao que ele disse." : userText) }];
+  if (att) userParts.push({ inline_data: { mime_type: att.mime, data: att.data } });
+  const um = { role: "user", text: userText, att: att && !isVoice ? att.name : undefined }; c.msgs.push(um);
+  box.value = ""; grow();
+  att = null; $("chip").hidden = true;
+
+  const contents = c.msgs.slice(-24, -1).map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
+  contents.push({ role: "user", parts: userParts });
+  const out = bubble("model", "Pensando…"); out.body.classList.add("thinking");
+  if (talkMode) { vSet("thinking", "Pensando…"); $("vSaid").textContent = ""; }
+  let thoughts = "";
+  busy = true; ctl = new AbortController();
+  let full = "", sources = [];
+  const sys = buildSys(text);
+  const simple = !att && !isVoice && text.length < 80 && !/^[A-ZÇÃÁÉÍÓÚÊÔ-]{3,}:/.test(text) && !webOn;
+  const quick = simple || isVoice;   // perguntas curtas e áudio: motor rápido, sem raciocínio longo
+  const wantThink = !quick && mode === "smart" && $("showThink").checked;
+  const lean = !wantThink && (mode === "fast" || quick);
+  let offUsed = false;
+  const t0 = Date.now();
+  const clock = setInterval(() => { if (!full && out.body.classList.contains("thinking")) out.body.textContent = (isVoice ? "Ouvindo seu áudio… " : "Pensando… ") + Math.round((Date.now() - t0) / 1000) + "s"; }, 1000);
+  const offRender = t => { full = t; if (t.trim()) { out.body.classList.remove("thinking"); out.body.innerHTML = md(t); scroller.scrollTop = scroller.scrollHeight; } };
+  const call = async (m, withWeb, think, leanCfg) => {
+    if (useOff()) { await offlineGen(contents, offSys(text), offRender); offUsed = true; return; }
+    const payload = { systemInstruction: { parts: [{ text: sys }] }, contents };
+    if (withWeb) payload.tools = [{ google_search: {} }];
+    else payload.tools = [{ functionDeclarations: toolDecls() }];
+    const fcalls = [], mParts = [];
+    if (think) payload.generationConfig = { thinkingConfig: { includeThoughts: true } };
+    else if (leanCfg) { const tc = /gemini-2\.5/.test(m) ? { thinkingBudget: 0 } : /gemini-([3-9]|\d\d)/.test(m) ? { thinkingLevel: "low" } : null; if (tc) payload.generationConfig = { thinkingConfig: tc }; }
+    // tempo máximo: se o Google travar, troca de motor em vez de esperar para sempre
+    const ac = new AbortController(), onAbort = () => ac.abort(); ctl.signal.addEventListener("abort", onAbort);
+    let timedOut = false, tmr = null;
+    const arm = ms => { clearTimeout(tmr); tmr = setTimeout(() => { timedOut = true; ac.abort(); }, ms); };
+    arm(isVoice ? 30000 : think ? 45000 : 20000);
+    try {
+      let r;
+      try { r = await fetch(`${API}/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse`, { method: "POST", signal: ac.signal, headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(payload) }); }
+      catch (e) { if (!timedOut && e.name !== "AbortError" && !navigator.onLine && offReady()) { await offlineGen(contents, offSys(text), offRender); offUsed = true; return; } throw e; }
+      if (!r.ok) { const e = new Error("http"); e.status = r.status; e.detail = await r.text().catch(() => ""); throw e; }
+      const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read(); if (done) break;
+        arm(30000);
+        buf += dec.decode(value, { stream: true }); let i;
+        while ((i = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+          if (!line.startsWith("data:")) continue;
+          let j; try { j = JSON.parse(line.slice(5)); } catch (e) { continue; }
+          const cand = (j.candidates || [])[0]; if (!cand) continue;
+          for (const p of ((cand.content && cand.content.parts) || [])) { if (!p.thought || p.thoughtSignature) mParts.push(p); if (p.functionCall) { fcalls.push(p.functionCall); continue; } if (p.text && p.thought) { thoughts += p.text; out.thinkBox.hidden = false; out.thinkBox.lastChild.textContent = thoughts; if (!full) out.body.textContent = "Raciocinando…"; } else if (p.text) full += p.text; }
+          const gm = cand.groundingMetadata;
+          if (gm && gm.groundingChunks) gm.groundingChunks.forEach(g => { if (g.web && g.web.uri && !sources.some(s => s.uri === g.web.uri)) sources.push({ uri: g.web.uri, title: g.web.title || "" }); });
+          const vis = heardSplit(full).rest; if (vis.trim()) { out.body.classList.remove("thinking"); out.body.innerHTML = md(vis.replace(/\[\[MEMORIZAR:[^\]]*\]\]/g, "")); scroller.scrollTop = scroller.scrollHeight; }
+        }
+      }
+      return { fcalls, mParts };
+    } catch (e) {
+      if (timedOut) { if (full && !fcalls.length) return { fcalls: [], mParts: [] }; const t = new Error("timeout"); t.status = 504; throw t; }
+      throw e;
+    } finally { clearTimeout(tmr); ctl.signal.removeEventListener("abort", onAbort); }
+  };
+  const agentRun = async (m, w, t, l) => {
+    for (let step = 0; step < 7; step++) {
+      const res = await call(m, w, t, l);
+      if (!res || !res.fcalls.length) return;
+      if (step === 6) { full += "\n\n(Parei aqui para não me estender demais. Quer que eu continue?)"; return; }
+      contents.push({ role: "model", parts: res.mParts });
+      const resp = [];
+      for (const fc of res.fcalls) {
+        out.steps.textContent += (out.steps.textContent ? "  ·  " : "") + (TOOL_LABEL[fc.name] || "🔧 " + fc.name) + "…";
+        if (talkMode) vSet("thinking", (TOOL_LABEL[fc.name] || "Trabalhando") + "…");
+        let r; try { r = await runTool(fc.name, fc.args || {}, sources); } catch (e) { r = { erro: String(e.message || e) }; }
+        resp.push({ functionResponse: { name: fc.name, response: { resultado: r } } });
+      }
+      contents.push({ role: "user", parts: resp });
+      if (full && !/\n$/.test(full)) full += "\n\n";
+    }
+  };
+  try {
+    let lastErr = null, ok = false;
+    for (const m of modelOrder(quick ? "fast" : mode)) {
+      const combos = [[webOn, wantThink, lean]]; if (wantThink || lean) combos.push([webOn, false, false]); if (webOn) combos.push([false, false, false]);
+      let err = null;
+      for (const [w, t, l] of combos) {
+        try { await agentRun(m, w, t, l); ok = true; break; }
+        catch (e) { if (e.name === "AbortError" || full) throw e; err = e; if ([401, 403, 504].includes(e.status)) break; }
+      }
+      if (!ok) {
+        { if ([429, 404, 500, 503, 504].includes(err.status)) { if (err.status === 429) markExhausted(m); if (err.status === 504) { const sl = LS.get("ar-slow", {}); sl[m] = Date.now(); LS.set("ar-slow", sl); } lastErr = err; out.body.textContent = "Trocando de motor…"; continue; } throw err; }
+      }
+      if (ok) { if (!offUsed) $("sub").textContent = (mode === "fast" ? "Rápido · " : "Pro · ") + m; break; }
+    }
+    if (!ok) throw lastErr || new Error("sem motor");
+    if (isVoice) { const hs = heardSplit(full); if (hs.heard) { ub.body.textContent = "🎤 " + hs.heard; um.text = hs.heard; if (c.title === "voz") c.title = hs.heard.slice(0, 48); if (talkMode) $("vHeard").textContent = "“" + hs.heard + "”"; } full = hs.rest; }
+    if (!full.trim()) full = "Não recebi resposta da IA. Tente de novo.";
+    const saved = [];
+    full.replace(/\[\[MEMORIZAR:\s*([^\]]+)\]\]/g, (_, f) => { if (addMem(f)) saved.push(f.trim()); return ""; });
+    const clean = full.replace(/\[\[MEMORIZAR:[^\]]*\]\]/g, "").replace(/^\s*---TELA---\s*$/m, "\n").trim();
+    out.body.classList.remove("thinking"); out.body.innerHTML = md(clean); out.d.dataset.raw = clean;
+    if (saved.length) out.memo.textContent = "🧠 Guardado na memória: " + saved.join(" · ");
+    fillSources(out.srcBox, sources);
+    c.msgs.push({ role: "model", text: clean, sources });
+    if (talkMode) { $("vSaid").textContent = plain(full); $("vHeard").textContent = ""; speak(full, () => { if (talkMode) listen(true); }); }
+    else if ($("autoSpeak").checked) speak(clean);
+  } catch (e) {
+    out.body.classList.remove("thinking");
+    if (e.name === "AbortError") { out.body.innerHTML = md(full || "Parado."); if (full) c.msgs.push({ role: "model", text: full }); }
+    else if (e.offMsg) out.body.textContent = e.message;
+    else if (!navigator.onLine) out.body.textContent = "Sem internet agora. Conecte e envie de novo." + (offReady() ? "" : " Dica: em Ajustes, baixe o cérebro offline para o Jarvis responder mesmo sem internet.");
+    else { let why = ""; try { why = (JSON.parse(e.detail || "{}").error || {}).message || ""; } catch (x) {} out.body.textContent = (full ? full + "\n\n" : "") + (ERR[e.status] || "Algo deu errado na conexão. Tente de novo.") + (why ? "\n\nDetalhe do Google: " + why.slice(0, 300) : ""); }
+    if (talkMode) vSet("", "Não consegui responder. Toque no olho para tentar de novo.");
+  } finally { clearInterval(clock); busy = false; c.updated = Date.now(); persist(); if (c.msgs.length >= 6 && c.msgs.length % 8 < 2) learnFrom(c); }
+}
+$("form").onsubmit = e => { e.preventDefault(); go(); };
+box.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && matchMedia("(pointer:fine)").matches) { e.preventDefault(); go(); } });
+
+// ================= BACKUP =================
+$("exportBtn").onclick = async () => {
+  const name = "historico-jarvis-" + today() + ".json";
+  const json = JSON.stringify({ app: "jarvis", salvo: new Date().toISOString(), convs, mem }, null, 1);
+  const file = new File([json], name, { type: "application/json" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Histórico do Jarvis" }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json], { type: "application/json" })); a.download = name; a.click();
+};
+$("importFile").onchange = e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  f.text().then(t => { const j = JSON.parse(t); if (!Array.isArray(j.convs)) throw 0; const ids = new Set(convs.map(c => c.id)); j.convs.forEach(c => { if (c && c.id && Array.isArray(c.msgs) && !ids.has(c.id)) convs.push(c); }); (j.mem || []).forEach(addMem); persist(); render(); alert("Histórico recuperado."); })
+    .catch(() => alert("Esse arquivo não é um backup válido."));
+};
+$("keyBtn").onclick = () => { $("setSheet").hidden = true; showSetup(); };
+$("wipeBtn").onclick = () => { const b = $("wipeBtn"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Toque de novo para apagar conversas, memória e chave"; return; } try { localStorage.clear(); } catch (e) {} location.reload(); };
+
+// ================= DISPARO ASSISTIDO =================
+const DEFMSG = "Olá, {nome}! Tudo bem? Aqui é o Ricardo Junior, consultor da Verisure em Recife 🔴 Trabalho com alarme monitorado 24h com câmera, para casa e comércio, com central que aciona apoio em caso de invasão. Posso te mandar uma cotação sem compromisso? Se preferir não receber, é só me avisar.";
+const DZ = { list: LS.get("dz-list", []), sent: LS.get("dz-sent", {}) };
+$("dMsg").value = LS.get("dz-msg", DEFMSG); $("dLim").value = Math.min(30, LS.get("dz-lim", 20));
+$("dMsg").oninput = () => LS.set("dz-msg", $("dMsg").value);
+$("dLim").oninput = () => { let n = parseInt($("dLim").value, 10); if (n > 30) { n = 30; $("dLim").value = 30; } if (n > 0) LS.set("dz-lim", n); renderDisp(); };
+function parseCSV(t) {
+  t = t.replace(/^﻿/, ""); const lines = t.split(/\r?\n/).filter(l => l.trim()); if (!lines.length) return [];
+  const sep = lines[0].split(";").length >= lines[0].split(",").length ? ";" : ",";
+  const head = lines[0].split(sep).map(h => h.trim().toLowerCase()); const ix = n => head.findIndex(h => h.includes(n));
+  const iN = ix("nome"), iT = ix("telefone") >= 0 ? ix("telefone") : ix("whats"), iP = ix("prospectar"); if (iT < 0) return [];
+  const out = [], seen = new Set();
+  for (const l of lines.slice(1)) {
+    const c = l.split(sep); if (iP >= 0 && (c[iP] || "").trim().toLowerCase() !== "sim") continue;
+    let d = (c[iT] || "").replace(/\D/g, ""); if (d.length < 10) continue;
+    if (d.length <= 11) d = "55" + d;
+    if (d.length === 12 && /^55\d\d[6-9]/.test(d)) d = d.slice(0, 4) + "9" + d.slice(4);
+    if (seen.has(d)) continue; seen.add(d); out.push({ n: iN >= 0 ? (c[iN] || "").trim() : "", p: d });
+  }
+  return out;
+}
+const sentToday = () => Object.values(DZ.sent).filter(v => v === today()).length;
+const pending = () => DZ.list.filter(x => !DZ.sent[x.p]);
+const firstName = n => { const f = (n || "").split(/\s+/)[0] || ""; return /\d/.test(f) || f.length < 2 ? "" : f.charAt(0).toUpperCase() + f.slice(1).toLowerCase(); };
+const fmtNum = p => "+" + p.slice(0, 2) + " " + p.slice(2, 4) + " " + p.slice(4, -4) + "-" + p.slice(-4);
+function msgFor(x) { const f = firstName(x.n); const m = $("dMsg").value || DEFMSG; return f ? m.replace(/\{nome\}/g, f) : m.replace(/,?\s*\{nome\}/g, ""); }
+function sendTo(x) {
+  const lim = parseInt($("dLim").value, 10) || 30; if (sentToday() >= lim) { renderDisp(); return; }
+  DZ.sent[x.p] = today(); LS.set("dz-sent", DZ.sent); renderDisp();
+  const a = document.createElement("a"); a.href = "https://wa.me/" + x.p + "?text=" + encodeURIComponent(msgFor(x)); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+}
+function renderDisp() {
+  const lim = parseInt($("dLim").value, 10) || 30, st = sentToday(), pen = pending();
+  $("dInfo").textContent = DZ.list.length ? `${DZ.list.length} contatos na lista · ${pen.length} faltam · hoje: ${st} de ${lim}` : "Nenhuma lista importada ainda. Importe o arquivo contatos-whatsapp-principal.csv.";
+  const full = st >= lim; $("dNext").disabled = full || !pen.length;
+  $("dNext").textContent = full ? "Limite de hoje atingido. Volte amanhã." : (pen.length ? "Abrir próximo contato no WhatsApp" : "Lista concluída");
+  const bx = $("dList"); bx.innerHTML = "";
+  pen.slice(0, 15).forEach(x => {
+    const r = document.createElement("div"); r.className = "drow";
+    const t = document.createElement("span"); t.textContent = x.n || "Sem nome"; const sm = document.createElement("small"); sm.textContent = fmtNum(x.p); t.appendChild(sm);
+    const b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = "Enviar"; b.disabled = full; b.onclick = () => sendTo(x);
+    const k = document.createElement("button"); k.type = "button"; k.className = "mini"; k.textContent = "Pular"; k.onclick = () => { DZ.sent[x.p] = "pulado"; LS.set("dz-sent", DZ.sent); renderDisp(); };
+    r.append(t, b, k); bx.appendChild(r);
+  });
+}
+$("dFile").onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; f.text().then(t => { const l = parseCSV(t); if (!l.length) { $("dInfo").textContent = "Não achei telefones nesse arquivo. Use a planilha de contatos (.csv)."; return; } DZ.list = l; LS.set("dz-list", l); renderDisp(); }); };
+$("dNext").onclick = () => { const x = pending()[0]; if (x) sendTo(x); };
+$("dReset").onclick = () => { const b = $("dReset"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Toque de novo para recomeçar (zera quem já recebeu)"; return; } DZ.sent = {}; LS.set("dz-sent", {}); b.dataset.sure = ""; b.textContent = "Recomeçar a lista do zero"; renderDisp(); };
+const AUTO = { on: false, win: null, t: null, cd: null };
+function autoStop(msg) { AUTO.on = false; clearTimeout(AUTO.t); clearInterval(AUTO.cd); $("dAuto").textContent = "🤖 Enviar automático"; if (msg) { $("dAutoInfo").hidden = false; $("dAutoInfo").textContent = msg; } }
+function autoNext() {
+  if (!AUTO.on) return;
+  const lim = Math.min(30, parseInt($("dLim").value, 10) || 20);
+  if (sentToday() >= lim) return autoStop(`✅ Limite de hoje (${lim}) atingido. Amanhã continua de onde parou.`);
+  const x = pending()[0]; if (!x) return autoStop("✅ Lista concluída.");
+  if (!AUTO.win || AUTO.win.closed) return autoStop("A janela do WhatsApp foi fechada. Toque em Enviar automático para retomar.");
+  DZ.sent[x.p] = today(); LS.set("dz-sent", DZ.sent); renderDisp();
+  try { AUTO.win.location.href = "https://web.whatsapp.com/send?phone=" + x.p + "&text=" + encodeURIComponent(msgFor(x)) + "&jarvis=1"; } catch (e) { return autoStop("Não consegui abrir o WhatsApp Web."); }
+  let left = Math.round(120 + Math.random() * 180) * 1000;
+  const show = () => { $("dAutoInfo").textContent = `📤 Enviado para ${x.n || fmtNum(x.p)}. Próximo em ${mmss(left)} · hoje: ${sentToday()} de ${lim}`; };
+  $("dAutoInfo").hidden = false; show(); clearInterval(AUTO.cd);
+  AUTO.cd = setInterval(() => { left = Math.max(0, left - 1000); show(); }, 1000);
+  AUTO.t = setTimeout(autoNext, left);
+}
+$("dAuto").onclick = () => {
+  if (AUTO.on) return autoStop("Envio automático pausado.");
+  if (!pending().length) return autoStop("Importe a lista de contatos primeiro.");
+  AUTO.win = window.open("https://web.whatsapp.com/", "jarvis-wa");
+  if (!AUTO.win) return autoStop("O Chrome bloqueou a janela. Permita pop-ups para o site do Jarvis e tente de novo.");
+  AUTO.on = true; $("dAuto").textContent = "⏸ Pausar envio automático";
+  $("dAutoInfo").hidden = false; $("dAutoInfo").textContent = "Abrindo o WhatsApp Web… o primeiro envio sai em 25 segundos.";
+  AUTO.t = setTimeout(autoNext, 25000);
+};
+function openDisp() { closeSide(); renderDisp(); $("dsheet").hidden = false; }
+
+// ================= EXTRAIR DOCUMENTOS (lote de PDFs/fotos → planilha) =================
+const X = { rows: LS.get("ex-rows", []), files: [], run: false };
+$("xCols").value = LS.get("ex-cols", "nome, CPF, telefone, data, valor, descrição");
+$("xHint").value = LS.get("ex-hint", "");
+$("xCols").oninput = () => { LS.set("ex-cols", $("xCols").value); xRender(); };
+$("xHint").oninput = () => LS.set("ex-hint", $("xHint").value);
+const xCols = () => $("xCols").value.split(/[,;\n]/).map(t => t.trim()).filter(Boolean);
+const norm = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const mmss = ms => { const t = Math.round(ms / 1000); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
+function xRender() {
+  const cs = ["arquivo", ...xCols()], t = $("xTable");
+  if (!X.rows.length) { t.innerHTML = ""; return; }
+  t.innerHTML = "<table><thead><tr>" + cs.map(c => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" +
+    X.rows.slice(-300).map(r => "<tr>" + cs.map(c => "<td>" + esc(r[c] == null ? "" : r[c]) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+  t.scrollTop = t.scrollHeight;
+}
+function xInfoIdle() { $("xInfo").textContent = (X.files.length ? X.files.length + " arquivo(s) prontos para processar" : "Nenhum arquivo escolhido.") + (X.rows.length ? " · " + X.rows.length + " linha(s) na planilha" : ""); }
+$("xFiles").onchange = e => { X.files = Array.from(e.target.files || []); e.target.value = ""; xInfoIdle(); };
+function fileB64(f) { return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(f); }); }
+function xModel() { const x = LS.get("ar-exh", {}), t = today(); return LS.get("ar-models", []).map(m => m.id).filter(id => !/pro/.test(id) && x[id] !== t).sort((a, b) => rank(b) - rank(a))[0] || null; }
+async function xOne(f, cs) {
+  if (f.size > 18 * 1024 * 1024) return [{ __erro: "arquivo maior que 18 MB" }];
+  const data = await fileB64(f), mime = f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "image/jpeg");
+  const hint = $("xHint").value.trim();
+  const prompt = `Leia o documento anexo e extraia os dados pedidos. Responda SOMENTE com JSON no formato {"registros":[{...}]}, usando exatamente estas chaves em cada registro: ${JSON.stringify(cs)}. Se o documento tiver vários registros (várias pessoas ou itens), crie um objeto para cada; se tiver um só, um objeto. Se um dado não existir no documento, use "". Copie os valores exatamente como estão escritos, sem inventar nem completar.${hint ? " Regras extras: " + hint : ""}`;
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }, { inline_data: { mime_type: mime, data } }] }], generationConfig: { responseMimeType: "application/json", temperature: 0 } });
+  for (let tries = 0, per = 0; tries < 15; tries++) {
+    if (!X.run) return null;
+    const m = xModel(); if (!m) throw new Error("cota");
+    let r; try { r = await fetch(`${API}/models/${encodeURIComponent(m)}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body }); }
+    catch (e) { await sleep(3000); continue; }
+    if (r.ok) {
+      const j = await r.json();
+      const txt = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || "").join("").replace(/^```(json)?|```$/g, "").trim();
+      let o; try { o = JSON.parse(txt); } catch (e) { const a = txt.indexOf("{"), b = txt.lastIndexOf("}"); try { o = JSON.parse(txt.slice(a, b + 1)); } catch (e2) { return [{ __erro: "a IA não devolveu dados legíveis" }]; } }
+      const regs = Array.isArray(o) ? o : (o.registros || [o]);
+      return regs.length ? regs : [{}];
+    }
+    const det = await r.text().catch(() => "");
+    if (r.status === 429) {
+      per++;
+      if (/PerDay|per day|daily/i.test(det) || per >= 4) { markExhausted(m); per = 0; continue; }
+      const d = +((det.match(/"retryDelay"\s*:\s*"(\d+)/) || [])[1] || 15);
+      $("xInfo").textContent = `Limite por minuto do Google atingido. Esperando ${d}s para continuar…`;
+      await sleep(Math.min(d, 60) * 1000 + 500); continue;
+    }
+    if ([500, 503].includes(r.status)) { await sleep(4000); continue; }
+    if (r.status === 404) { markExhausted(m); continue; }
+    let why = ""; try { why = JSON.parse(det).error.message; } catch (e) {}
+    return [{ __erro: "erro " + r.status + (why ? ": " + why.slice(0, 120) : "") }];
+  }
+  return [{ __erro: "não consegui processar depois de várias tentativas" }];
+}
+$("xGo").onclick = async () => {
+  if (X.run) { X.run = false; $("xGo").textContent = "Parando…"; return; }
+  if (!X.files.length) { $("xInfo").textContent = "Escolha os arquivos primeiro."; return; }
+  const cs = xCols(); if (!cs.length) { $("xInfo").textContent = "Escreva as colunas da planilha."; return; }
+  X.run = true; $("xGo").textContent = "⏸ Parar";
+  const queue = X.files.slice(), total = queue.length, start = Date.now(); let done = 0, stopMsg = "";
+  const tick = () => { if (X.run) $("xInfo").textContent = `⏱ ${mmss(Date.now() - start)} · ${done} de ${total} processados`; };
+  const timer = setInterval(tick, 1000); tick();
+  const nk = cs.map(norm);
+  const worker = async () => {
+    while (X.run && queue.length) {
+      const f = queue.shift(); let regs;
+      try { regs = await xOne(f, cs); } catch (e) { if (e.message === "cota") { stopMsg = "As cotas grátis de hoje acabaram. O resto fica para amanhã: é só tocar em Começar de novo."; X.run = false; queue.unshift(f); break; } regs = [{ __erro: e.message }]; }
+      if (regs === null) { queue.unshift(f); break; }
+      regs.forEach(rg => { const row = { arquivo: f.name }; const lk = {}; Object.keys(rg || {}).forEach(k => lk[norm(k)] = rg[k]); cs.forEach((c, i) => { const v = lk[nk[i]]; row[c] = v == null ? "" : (typeof v === "object" ? JSON.stringify(v) : String(v)); }); if (rg && rg.__erro) row[cs[0]] = "⚠ " + rg.__erro; X.rows.push(row); });
+      done++; LS.set("ex-rows", X.rows); xRender(); tick();
+    }
+  };
+  await Promise.all([worker(), worker()]);
+  clearInterval(timer); X.run = false; X.files = queue; $("xGo").textContent = X.files.length ? "▶ Continuar" : "▶ Começar";
+  $("xInfo").textContent = stopMsg || (X.files.length ? `Parado em ${done} de ${total}. Toque em Continuar para seguir.` : `✅ Concluído: ${done} arquivo(s) em ${mmss(Date.now() - start)}. Planilha com ${X.rows.length} linha(s).`);
+};
+function xTable(sep) { const cs = ["arquivo", ...xCols()]; const q = v => { v = String(v == null ? "" : v); return sep === "\t" ? v.replace(/[\t\n]/g, " ") : '"' + v.replace(/"/g, '""') + '"'; }; return [cs, ...X.rows.map(r => cs.map(c => r[c]))].map(l => l.map(q).join(sep)).join("\r\n"); }
+$("xCsv").onclick = async () => {
+  if (!X.rows.length) return;
+  const name = "planilha-jarvis-" + today() + ".csv", blob = new Blob(["﻿" + xTable(";")], { type: "text/csv" }), file = new File([blob], name, { type: "text/csv" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Planilha do Jarvis" }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+};
+$("xCopy").onclick = async () => { if (!X.rows.length) return; try { await navigator.clipboard.writeText(xTable("\t")); $("xCopy").textContent = "Copiado! Cole na célula A1 do Google Planilhas"; } catch (e) { $("xCopy").textContent = "Não consegui copiar. Use Baixar planilha."; } setTimeout(() => $("xCopy").textContent = "Copiar para colar no Google Planilhas", 3000); };
+$("xClear").onclick = () => { const b = $("xClear"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Toque de novo para apagar a planilha"; return; } b.dataset.sure = ""; b.textContent = "Limpar resultados"; X.rows = []; LS.set("ex-rows", []); xRender(); xInfoIdle(); };
+function openX() { closeSide(); xRender(); if (!X.run) xInfoIdle(); $("xsheet").hidden = false; }
+
+// ---- ajustes do cérebro offline
+offSel().value = LS.get("ar-offmodel", "") || "Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
+$("offForce").checked = LS.get("ar-offforce", false); $("offForce").onchange = e => LS.set("ar-offforce", e.target.checked);
+paintOff();
+$("offDl").onclick = async () => {
+  const id = offSel().value, b = $("offDl");
+  if (!navigator.onLine) { paintOff("Conecte no Wi-Fi para baixar."); return; }
+  b.disabled = true; paintOff("Preparando…");
+  try {
+    await offEngine(id, p => paintOff("Baixando e instalando: " + Math.round((p.progress || 0) * 100) + "% · " + String(p.text || "").replace(/\[.*?\]\s*/, "").slice(0, 70)));
+    LS.set("ar-offmodel", id); paintOff();
+  } catch (e) { paintOff(e.offMsg ? e.message : "Não consegui instalar: " + (e.message || e).toString().slice(0, 160)); }
+  b.disabled = false;
+};
+$("offDel").onclick = async () => { LS.set("ar-offmodel", ""); OFF.engine = null; OFF.id = null; try { for (const k of await caches.keys()) if (/webllm/i.test(k)) await caches.delete(k); } catch (e) {} paintOff("Removido. O espaço foi liberado."); };
+window.addEventListener("offline", () => { $("sub").textContent = offReady() ? "Sem internet · cérebro offline ativo" : "Sem internet"; });
+window.addEventListener("online", () => { $("sub").textContent = "Online"; });
+
+// ---- nuvem: ajustes
+$("cloudUrl").value = LS.get("ar-cloud-url", ""); $("cloudSec").value = LS.get("ar-cloud-sec", "");
+function paintCloud(msg) { const last = LS.get("ar-cloud-last", 0); $("cloudInfo").textContent = msg || (cloudOn() ? "✅ Conectado ao seu Google." + (last ? " Último salvamento: " + new Date(last).toLocaleString("pt-BR") : "") : "Não conectado."); }
+paintCloud();
+$("cloudHow").onclick = () => { $("setSheet").hidden = true; $("howSheet").hidden = false; };
+$("gsCopy").onclick = async () => { try { await navigator.clipboard.writeText($("gsCode").textContent.trim()); $("gsCopy").textContent = "✅ Copiado! Cole no script.google.com"; } catch (e) { $("gsCopy").textContent = "Não consegui copiar. Use Baixar código."; } setTimeout(() => $("gsCopy").textContent = "📋 Copiar código do Apps Script", 3000); };
+$("gsDown").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([$("gsCode").textContent.trim()], { type: "text/plain" })); a.download = "jarvis-nuvem.txt"; a.click(); };
+$("cloudGo").onclick = async () => {
+  const u = $("cloudUrl").value.trim(), sec = $("cloudSec").value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)) { paintCloud("O link precisa ser o URL do app da Web do Google (começa com https://script.google.com/ e termina em /exec)."); return; }
+  if (!sec) { paintCloud("Cole o código secreto."); return; }
+  paintCloud("Testando…"); const oldU = LS.get("ar-cloud-url", ""), oldS = LS.get("ar-cloud-sec", "");
+  LS.set("ar-cloud-url", u); LS.set("ar-cloud-sec", sec);
+  try { await cloud("ping", {}); paintCloud("✅ Conectado! Juntando seus dados com a nuvem…"); await cloudLoad(); cloudSave(); cloud("salvar_arquivo", { nome: "jarvis-biblioteca.md", tipo: "text/markdown", conteudo: "# Biblioteca do Jarvis\n\n" + [...kbOwn, ...KB].map(k => "## " + k.t + "\n\n" + k.x).join("\n\n") }).catch(() => {}); paintCloud("✅ Conectado ao seu Google. A partir de agora tudo é salvo no seu Drive (pasta Jarvis), incluindo a biblioteca de conhecimento."); }
+  catch (e) { LS.set("ar-cloud-url", oldU); LS.set("ar-cloud-sec", oldS); paintCloud("❌ Não conectou: " + (e.message || e)); }
+};
+$("trainExp").onclick = () => {
+  const lines = [];
+  convs.forEach(c => { for (let i = 0; i < c.msgs.length - 1; i++) { const a = c.msgs[i], b = c.msgs[i + 1]; if (a.role === "user" && b.role === "model" && a.text && b.text && !/^Parado|Algo deu errado|Não recebi/.test(b.text)) lines.push(JSON.stringify({ messages: [{ role: "system", content: "Você é o Jarvis, assistente de Ricardo Luiz Miguel Júnior." }, { role: "user", content: a.text }, { role: "assistant", content: b.text }] })); } });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "application/jsonl" })); a.download = "jarvis-treino-" + today() + ".jsonl"; a.click();
+  $("trainExp").textContent = "⬇ Exportado: " + lines.length + " exemplos"; setTimeout(() => $("trainExp").textContent = "⬇ Exportar dados de treino (.jsonl)", 3000);
+};
+
+// ================= INÍCIO =================
+function openOnb() {
+  const pr = profile() || {};
+  $("onbNome").value = pr.nome || ""; $("onbCidade").value = pr.cidade || ""; $("onbFaz").value = pr.faz || ""; $("onbCliente").value = pr.cliente || ""; $("onbSobre").value = pr.sobre || "";
+  $("setSheet").hidden = true; $("onbSheet").hidden = false;
+}
+$("onbGo").onclick = () => {
+  const pr = { nome: $("onbNome").value.trim(), cidade: $("onbCidade").value.trim(), faz: $("onbFaz").value.trim(), cliente: $("onbCliente").value.trim(), sobre: $("onbSobre").value.trim() };
+  if (!pr.nome) { $("onbNome").focus(); $("onbNome").placeholder = "Escreva seu nome aqui"; return; }
+  LS.set("ar-profile", pr); LS.set("ar-setup-done", true); $("onbSheet").hidden = true; cloudSave(); render();
+};
+$("editProfile").onclick = () => { closeSide(); openOnb(); };
+function boot() {
+  $("foot").hidden = false; paintMode(); setWeb(webOn); fillModels(); render();
+  if (!LS.get("ar-setup-done", false) && !LS.get("ar-profile", null) && !convs.length) openOnb();
+  if (!LS.get("ar-models", []).length) listModels(key).then(chooseDefault).catch(() => {});
+  cloudLoad();
+}
+if (key) boot(); else showSetup();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("jv8-sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
